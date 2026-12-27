@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>The Moving Earth: Structural Geology in 3D</title>
+<meta name="claude:search" content="Bilingual English and Arabic interactive course on structural geology with a cinematic landing page. Realistic 3D terrain block models of plate boundaries, normal, reverse, thrust and strike-slip faults, grabens, horsts and folds, plus a quiz that shows the 3D movement. Works offline in one HTML file.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="The Moving Earth: Structural Geology in 3D">
+<meta property="og:description" content="Interactive 3D course on plates, faults and folds. By Mashhour Al-Salmi · مشهور السلمي">
+<meta name="theme-color" content="#0a0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f14'/%3E%3Cpath d='M6 50 24 20l10 16 8-10 16 24z' fill='%23f0b04a'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0a0f14;--p:#111a21;--p2:#16222b;--ink:#e8eef2;--mute:#8fa1ac;--line:#243540;--acc:#f0b04a;--tl:#4fb3bb;--ok:#58c98a;--bad:#f0877e;color-scheme:dark;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+*{box-sizing:border-box}
+html[lang=en] .ar,html[lang=ar] .en{display:none}
+body{margin:0;background:radial-gradient(900px 500px at 80% -5%,#1b3140 0,transparent 70%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75;font-size:16px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(10,15,20,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar .wrap{display:flex;align-items:center;gap:16px;height:54px}
+.bar b{flex:1;letter-spacing:.02em}.bar a{color:var(--mute);text-decoration:none;font-size:14px}.bar a:hover{color:var(--ink)}
+@media(max-width:600px){.bar a{display:none}}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--p2);color:var(--ink);border-radius:8px;padding:6px 14px}
+button:hover{border-color:var(--mute)}button.on,.pri{background:var(--acc);color:#1a1205;border-color:var(--acc);font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--tl);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:8px;min-height:calc(100svh - 54px);padding:24px 0}
+@media(max-width:820px){.hero{grid-template-columns:1fr;min-height:0;padding-top:28px}}
+.eyebrow{color:var(--acc);font-size:13px;letter-spacing:.14em;margin:0 0 10px;font-weight:600}
+.hero h1{font-family:ui-serif,Georgia,"Times New Roman",serif;font-size:clamp(42px,9vw,84px);line-height:1.05;margin:0 0 14px;background:linear-gradient(100deg,#fff 30%,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(18px,3vw,22px);margin:0 0 10px;max-width:30em}.purpose{color:var(--mute);max-width:34em;margin:0 0 20px}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.steps div{flex:1;min-width:140px;border:1px solid var(--line);background:rgba(17,26,33,.7);border-radius:10px;padding:10px 12px;line-height:1.4}
+.steps i{font-style:normal;color:var(--acc);font-size:12px;display:block}.steps small{color:var(--mute);display:block}
+.cta{display:inline-block;padding:12px 26px;border-radius:999px;text-decoration:none}
+.meta{color:var(--mute);font-size:13px;margin:22px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.hv{position:relative;height:min(78vh,640px);min-height:340px;touch-action:pan-y}
+@media(max-width:820px){.hv{height:min(84vw,440px);min-height:300px}}
+canvas{width:100%;height:100%;display:block}
+.strata{height:6px;background:linear-gradient(90deg,#607088 0 25%,#70927f 25% 50%,#a07650 50% 75%,#d0ac6e 75%)}
+section.s{padding:64px 0 8px}
+.k{color:var(--acc);font-size:13px;letter-spacing:.12em;margin:0 0 6px;font-weight:600}
+h2{font-family:ui-serif,Georgia,serif;font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 12px}
+h3{margin:0 0 4px;font-size:20px}
+p{margin:0 0 12px;max-width:64ch}.mute{color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
+.card{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card svg{width:76px;height:38px;stroke:var(--acc);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.rows{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:18px 0;background:var(--p)}
+.row{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:10px;padding:12px 16px;border-top:1px solid var(--line)}.row:first-child{border:0}
+.row b{color:var(--acc)}
+@media(max-width:600px){.row{grid-template-columns:1fr 1fr}.row span:last-child{grid-column:1/-1;color:var(--mute)}}
+.stage{background:var(--p);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.view{position:relative;height:min(88vw,580px);min-height:340px;cursor:grab;touch-action:pan-y;background:radial-gradient(ellipse at 50% 30%,#294358 0,#0e1a22 72%)}
+.lbl{position:absolute;transform:translate(-50%,-50%);font-size:12px;line-height:1.5;background:rgba(10,15,20,.72);border:1px solid #3a5060;border-radius:999px;padding:0 9px;pointer-events:none;white-space:nowrap}
+.hint{position:absolute;bottom:6px;inset-inline:0;text-align:center;font-size:12px;color:var(--mute);pointer-events:none}
+.grp{margin:14px 0 6px;color:var(--mute);font-size:13px;letter-spacing:.08em}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.ctl{display:flex;gap:14px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.ctl{flex-wrap:wrap}.ctl input{flex:1;min-width:140px;accent-color:var(--acc)}
+.info{padding:16px 18px;border-top:1px solid var(--line)}
+.info dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 16px}.info dt{color:var(--mute)}.info dd{margin:0}
+.dots{display:flex;gap:6px;padding:14px 16px 0}.dots i{flex:1;height:4px;border-radius:2px;background:var(--line)}.dots i.d{background:var(--acc)}.dots i.c{background:var(--ok)}
+.q{padding:10px 16px 12px;color:var(--mute)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding:14px 16px}
+.opts button{text-align:start;padding:12px 16px;border-radius:10px;background:var(--p2)}
+.opts button.ok{border-color:var(--ok);background:#143324}.opts button.bad{border-color:var(--bad);background:#3a1c1a}
+.fb{padding:0 16px 16px}.fb b.ok{color:var(--ok)}.fb b.bad{color:var(--bad)}
+ul{padding-inline-start:20px}
+.cap{padding:10px 18px;border-top:1px solid var(--line);color:var(--acc);min-height:3.6em}
+.defs{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:20px 0}.defs dt{color:var(--acc);font-weight:600}.defs dd{margin:0;color:var(--mute)}
+.sc{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:14px;background:var(--p)}.dia{display:block;min-width:600px;width:100%;height:auto}.dia text{fill:#e8eef2;font-size:13px}.dia .fl{stroke-dasharray:7 9;animation:fl 1.6s linear infinite}@keyframes fl{to{stroke-dashoffset:-32}}
+@media(prefers-reduced-motion:reduce){.dia .fl{animation:none}}
+#prog{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:var(--acc);z-index:30}
+.pill{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 14px;font-size:13px;margin-bottom:14px;background:rgba(240,176,74,.08)}
+.row[data-k]{cursor:pointer}.row[data-k]:hover,.row[data-k]:focus-visible{background:var(--p2)}
+.sdc{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;padding:14px 18px;border-top:1px solid var(--line);align-items:center}.sdc input{width:100%;accent-color:var(--acc)}
+.ro{padding:12px 18px;border-top:1px solid var(--line);font-size:15px;line-height:1.9}.ro b{color:var(--acc)}
+.herobg{position:relative;overflow:hidden;background:linear-gradient(180deg,#07101a 0%,#0f2536 42%,#27414f 68%,#6a5846 100%)}
+.herobg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,12,18,.84),rgba(7,12,18,.3) 58%,transparent);pointer-events:none;z-index:1}
+[dir=rtl] .herobg::after{transform:scaleX(-1)}
+.bgm{position:absolute;left:0;bottom:0;width:100%;height:94%;z-index:0}
+.m0{transform:translateY(calc(var(--sy,0)*.03px))}.m1{transform:translateY(calc(var(--sy,0)*.06px))}.m2{transform:translateY(calc(var(--sy,0)*.09px))}.m3{transform:translateY(calc(var(--sy,0)*.12px))}.m4{transform:translateY(calc(var(--sy,0)*.16px))}
+.herobg .hero{position:relative;z-index:2}
+.road{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 0;counter-reset:rc}.road a{counter-increment:rc;border:1px solid #3a5060;border-radius:999px;padding:3px 12px;font-size:13px;color:var(--ink);text-decoration:none;background:rgba(10,15,20,.6)}.road a::before{content:counter(rc) ". ";color:var(--acc)}.road a:hover{border-color:var(--acc)}
+.cal{margin-top:18px}.key,.fact{border-inline-start:4px solid var(--acc);background:var(--p);border-radius:8px;padding:12px 16px;margin:10px 0;max-width:68ch}.fact{border-color:var(--tl)}.key b,.fact b{display:block;font-size:12px;letter-spacing:.08em}.key b{color:var(--acc)}.fact b{color:var(--tl)}
+.nojs{background:#4a1f1b;color:#ffe1dc;padding:14px 18px;text-align:center;line-height:1.7;position:relative;z-index:40}
+footer{color:var(--mute);font-size:14px;padding:40px 0}
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<noscript><div class="nojs">This page needs JavaScript. Open it in Safari or Chrome, not from a file preview or inside a chat app.<br>هذه الصفحة تحتاج جافاسكربت. افتحها بمتصفح Safari أو Chrome، وليس من معاينة الملفات أو داخل تطبيق محادثة.</div></noscript>
+<div class="nojs" id="errbar" hidden>Something failed to load. Please open this page in Safari or Chrome.<br>تعذّر تحميل جزء من الصفحة. افتحها بمتصفح Safari أو Chrome.</div>
+<div id="prog"></div><nav class="bar"><div class="wrap"><b data-t="brand">Structural Geology</b><a href="#learn" data-t="n1">Learn</a><a href="#plates" data-t="n4">Plate motion</a><a href="#folds" data-t="n5">Fold anatomy</a><a href="#models" data-t="n2">3D models</a><a href="#quiz" data-t="n3">Quiz</a><button id="lang">العربية</button></div></nav>
+
+<div class="herobg" id="top"><svg class="bgm" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="mg0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4f9"/><stop offset=".16" stop-color="#9fb2c4"/><stop offset=".5" stop-color="#40586f"/><stop offset="1" stop-color="#1c2e3f"/></linearGradient><linearGradient id="mg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3ecf3"/><stop offset=".14" stop-color="#8497ab"/><stop offset=".5" stop-color="#2c4156"/><stop offset="1" stop-color="#14222f"/></linearGradient><linearGradient id="mg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd9e2"/><stop offset=".15" stop-color="#6c7f92"/><stop offset=".5" stop-color="#24384a"/><stop offset="1" stop-color="#101c27"/></linearGradient><linearGradient id="mg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a9a97"/><stop offset=".2" stop-color="#2e4a40"/><stop offset=".6" stop-color="#183128"/><stop offset="1" stop-color="#0b1713"/></linearGradient><linearGradient id="mg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33463b"/><stop offset=".3" stop-color="#14241c"/><stop offset="1" stop-color="#060c09"/></linearGradient><radialGradient id="sunr"><stop offset="0" stop-color="#ffd98a"/><stop offset=".35" stop-color="#f0b04a" stop-opacity=".7"/><stop offset="1" stop-color="#f0b04a" stop-opacity="0"/></radialGradient></defs><circle cx="1275" cy="75" r="1.3" fill="#fff" opacity="0.5"/><circle cx="1414" cy="225" r="1.3" fill="#fff" opacity="0.8"/><circle cx="1085" cy="17" r="1" fill="#fff" opacity="0.3"/><circle cx="1329" cy="23" r="0.8" fill="#fff" opacity="0.3"/><circle cx="761" cy="130" r="0.8" fill="#fff" opacity="0.5"/><circle cx="1113" cy="36" r="1.3" fill="#fff" opacity="0.3"/><circle cx="26" cy="197" r="0.8" fill="#fff" opacity="0.5"/><circle cx="572" cy="56" r="1" fill="#fff" opacity="0.3"/><circle cx="1560" cy="214" r="0.8" fill="#fff" opacity="0.3"/><circle cx="1265" cy="168" r="1" fill="#fff" opacity="0.3"/><circle cx="270" cy="10" r="0.8" fill="#fff" opacity="0.3"/><circle cx="1584" cy="65" r="0.8" fill="#fff" opacity="0.3"/><circle cx="592" cy="90" r="0.8" fill="#fff" opacity="0.8"/><circle cx="1388" cy="170" r="0.8" fill="#fff" opacity="0.3"/><circle cx="1414" cy="60" r="1" fill="#fff" opacity="0.5"/><circle cx="44" cy="102" r="1" fill="#fff" opacity="0.3"/><circle cx="298" cy="77" r="0.8" fill="#fff" opacity="0.5"/><circle cx="617" cy="219" r="1.3" fill="#fff" opacity="0.8"/><circle cx="6" cy="162" r="1.3" fill="#fff" opacity="0.8"/><circle cx="692" cy="26" r="1" fill="#fff" opacity="0.5"/><circle cx="626" cy="133" r="1.3" fill="#fff" opacity="0.5"/><circle cx="378" cy="133" r="1" fill="#fff" opacity="0.8"/><circle cx="360" cy="24" r="1" fill="#fff" opacity="0.3"/><circle cx="1535" cy="101" r="1" fill="#fff" opacity="0.3"/><circle cx="1124" cy="211" r="1" fill="#fff" opacity="0.5"/><circle cx="770" cy="158" r="0.8" fill="#fff" opacity="0.5"/><circle cx="95" cy="191" r="0.8" fill="#fff" opacity="0.8"/><circle cx="402" cy="40" r="0.8" fill="#fff" opacity="0.5"/><circle cx="705" cy="141" r="1" fill="#fff" opacity="0.8"/><circle cx="513" cy="208" r="1" fill="#fff" opacity="0.3"/><circle cx="1207" cy="201" r="1" fill="#fff" opacity="0.5"/><circle cx="75" cy="120" r="0.8" fill="#fff" opacity="0.3"/><circle cx="697" cy="141" r="1.3" fill="#fff" opacity="0.5"/><circle cx="303" cy="97" r="1" fill="#fff" opacity="0.8"/><circle cx="1116" cy="33" r="1" fill="#fff" opacity="0.8"/><circle cx="648" cy="88" r="0.8" fill="#fff" opacity="0.3"/><circle cx="1283" cy="48" r="1.3" fill="#fff" opacity="0.8"/><circle cx="633" cy="133" r="0.8" fill="#fff" opacity="0.8"/><circle cx="99" cy="30" r="1.3" fill="#fff" opacity="0.8"/><circle cx="831" cy="18" r="0.8" fill="#fff" opacity="0.8"/><circle cx="1150" cy="330" r="150" fill="url(#sunr)"/><path class="m0" fill="url(#mg0)" opacity="0.55" d="M0,700L0,318 L14,310 L28,299 L42,282 L56,272 L70,261 L84,251 L98,244 L112,234 L126,224 L140,220 L154,215 L168,213 L182,206 L196,201 L210,208 L224,211 L238,208 L252,207 L266,207 L280,208 L294,218 L308,211 L322,225 L336,231 L350,233 L364,234 L378,238 L392,240 L406,244 L420,246 L434,240 L448,235 L462,235 L476,232 L490,224 L504,212 L518,204 L532,193 L546,200 L560,191 L574,179 L588,186 L602,193 L616,205 L630,192 L644,196 L658,203 L672,218 L686,228 L700,227 L714,231 L728,233 L742,235 L756,239 L770,245 L784,250 L798,255 L812,260 L826,266 L840,278 L854,282 L868,281 L882,283 L896,287 L910,288 L924,282 L938,281 L952,285 L966,288 L980,288 L994,282 L1008,282 L1022,280 L1036,279 L1050,271 L1064,261 L1078,254 L1092,248 L1106,236 L1120,224 L1134,236 L1148,231 L1162,230 L1176,215 L1190,195 L1204,188 L1218,182 L1232,202 L1246,199 L1260,208 L1274,228 L1288,242 L1302,241 L1316,224 L1330,218 L1344,229 L1358,234 L1372,238 L1386,254 L1400,264 L1414,266 L1428,268 L1442,271 L1456,269 L1470,257 L1484,252 L1498,251 L1512,245 L1526,241 L1540,233 L1554,235 L1568,232 L1582,230 L1596,228 L1600,700Z"/><path class="m1" fill="url(#mg1)" opacity="0.75" d="M0,700L0,335 L14,335 L28,335 L42,336 L56,337 L70,337 L84,332 L98,338 L112,341 L126,345 L140,343 L154,335 L168,326 L182,328 L196,333 L210,340 L224,347 L238,348 L252,346 L266,349 L280,348 L294,346 L308,340 L322,331 L336,323 L350,315 L364,311 L378,319 L392,325 L406,322 L420,330 L434,332 L448,347 L462,352 L476,356 L490,360 L504,356 L518,351 L532,349 L546,360 L560,360 L574,356 L588,355 L602,355 L616,351 L630,348 L644,345 L658,335 L672,321 L686,310 L700,304 L714,297 L728,289 L742,279 L756,267 L770,276 L784,285 L798,292 L812,300 L826,303 L840,307 L854,296 L868,308 L882,317 L896,314 L910,318 L924,327 L938,338 L952,348 L966,351 L980,350 L994,360 L1008,371 L1022,373 L1036,370 L1050,366 L1064,362 L1078,354 L1092,346 L1106,345 L1120,342 L1134,361 L1148,369 L1162,371 L1176,369 L1190,365 L1204,360 L1218,354 L1232,354 L1246,355 L1260,355 L1274,352 L1288,345 L1302,341 L1316,346 L1330,349 L1344,348 L1358,346 L1372,343 L1386,338 L1400,329 L1414,318 L1428,311 L1442,306 L1456,313 L1470,307 L1484,316 L1498,319 L1512,314 L1526,311 L1540,313 L1554,318 L1568,308 L1582,310 L1596,305 L1600,700Z"/><path class="m2" fill="url(#mg2)" opacity="0.9" d="M0,700L0,454 L14,444 L28,435 L42,424 L56,417 L70,407 L84,398 L98,396 L112,389 L126,394 L140,388 L154,372 L168,369 L182,382 L196,390 L210,387 L224,385 L238,394 L252,411 L266,423 L280,426 L294,424 L308,414 L322,411 L336,402 L350,398 L364,398 L378,397 L392,400 L406,399 L420,396 L434,381 L448,372 L462,363 L476,358 L490,363 L504,364 L518,382 L532,389 L546,407 L560,412 L574,410 L588,407 L602,409 L616,408 L630,399 L644,387 L658,380 L672,376 L686,376 L700,366 L714,357 L728,357 L742,355 L756,362 L770,371 L784,374 L798,378 L812,392 L826,398 L840,400 L854,404 L868,409 L882,411 L896,405 L910,395 L924,394 L938,392 L952,393 L966,394 L980,387 L994,376 L1008,376 L1022,375 L1036,369 L1050,359 L1064,370 L1078,384 L1092,390 L1106,391 L1120,392 L1134,405 L1148,418 L1162,425 L1176,421 L1190,414 L1204,410 L1218,403 L1232,403 L1246,400 L1260,402 L1274,401 L1288,407 L1302,403 L1316,391 L1330,387 L1344,371 L1358,367 L1372,363 L1386,360 L1400,356 L1414,363 L1428,369 L1442,373 L1456,372 L1470,367 L1484,361 L1498,360 L1512,360 L1526,367 L1540,370 L1554,376 L1568,379 L1582,387 L1596,389 L1600,700Z"/><path class="m3" fill="url(#mg3)" opacity="1" d="M0,700L0,454 L14,459 L28,470 L42,478 L56,484 L70,490 L84,494 L98,502 L112,500 L126,510 L140,511 L154,509 L168,509 L182,514 L196,518 L210,520 L224,517 L238,512 L252,523 L266,528 L280,527 L294,523 L308,513 L322,511 L336,510 L350,506 L364,508 L378,509 L392,510 L406,511 L420,510 L434,507 L448,507 L462,503 L476,495 L490,484 L504,481 L518,496 L532,505 L546,510 L560,510 L574,508 L588,507 L602,504 L616,498 L630,486 L644,470 L658,462 L672,466 L686,467 L700,468 L714,468 L728,456 L742,464 L756,469 L770,474 L784,477 L798,477 L812,477 L826,478 L840,484 L854,485 L868,486 L882,487 L896,486 L910,484 L924,486 L938,488 L952,488 L966,485 L980,479 L994,480 L1008,475 L1022,465 L1036,453 L1050,450 L1064,467 L1078,482 L1092,493 L1106,506 L1120,511 L1134,517 L1148,521 L1162,524 L1176,523 L1190,518 L1204,519 L1218,523 L1232,523 L1246,519 L1260,514 L1274,509 L1288,505 L1302,498 L1316,492 L1330,481 L1344,462 L1358,454 L1372,444 L1386,449 L1400,457 L1414,464 L1428,475 L1442,472 L1456,474 L1470,481 L1484,494 L1498,496 L1512,489 L1526,480 L1540,487 L1554,495 L1568,491 L1582,493 L1596,493 L1600,700Z"/><path class="m4" fill="url(#mg4)" opacity="1" d="M0,700L0,600 L14,597 L28,591 L42,584 L56,580 L70,576 L84,568 L98,562 L112,564 L126,565 L140,563 L154,557 L168,550 L182,544 L196,543 L210,543 L224,548 L238,553 L252,556 L266,559 L280,565 L294,567 L308,567 L322,564 L336,559 L350,555 L364,553 L378,549 L392,556 L406,559 L420,560 L434,555 L448,551 L462,555 L476,561 L490,564 L504,561 L518,559 L532,561 L546,567 L560,566 L574,567 L588,573 L602,576 L616,579 L630,575 L644,579 L658,576 L672,571 L686,570 L700,565 L714,559 L728,557 L742,560 L756,557 L770,553 L784,549 L798,551 L812,562 L826,568 L840,577 L854,578 L868,581 L882,582 L896,580 L910,580 L924,573 L938,574 L952,575 L966,575 L980,577 L994,579 L1008,583 L1022,583 L1036,583 L1050,578 L1064,578 L1078,574 L1092,571 L1106,569 L1120,571 L1134,575 L1148,578 L1162,579 L1176,574 L1190,572 L1204,574 L1218,581 L1232,586 L1246,585 L1260,588 L1274,593 L1288,595 L1302,595 L1316,591 L1330,592 L1344,596 L1358,598 L1372,598 L1386,596 L1400,593 L1414,590 L1428,592 L1442,590 L1456,588 L1470,587 L1484,588 L1498,584 L1512,578 L1526,583 L1540,584 L1554,583 L1568,581 L1582,580 L1596,571 L1600,700Z"/></svg><header class="wrap hero">
+<div>
+<span class="pill" data-t="crs">Course project · Advanced Structural Geology</span><p class="eyebrow" data-t="eyebrow">STRUCTURAL GEOLOGY · INTERACTIVE 3D</p>
+<h1 data-t="title">The Moving Earth</h1>
+<p class="lead" data-t="sub">How tectonic plates bend, break and build mountains.</p>
+<p class="purpose" data-t="purpose">A short interactive course. Learn the basics, see what moves the plates, dissect a fold, test how rock breaks or flows, measure strike and dip, explore 13 live 3D models, then test what you saw.</p>
+<div class="steps"><div><i>01</i><b data-t="st1">Learn</b><small data-t="st1d">Stress and boundaries</small></div><div><i>02</i><b data-t="st2">Explore</b><small data-t="st2d">Plates, folds and 13 live models</small></div><div><i>03</i><b data-t="st3">Test</b><small data-t="st3d">Name the movement you see</small></div></div>
+<a class="cta pri" href="#learn" data-t="cta">Start learning</a>
+<nav class="road" aria-label="Chapters"><a href="#learn" data-t="n1">Learn</a><a href="#plates" data-t="n4">Plate motion</a><a href="#folds" data-t="n5">Fold anatomy</a><a href="#rheo" data-t="nr4">Rock behaviour</a><a href="#measure" data-t="nr5">Strike & dip</a><a href="#models" data-t="n2">3D models</a><a href="#quiz" data-t="n3">Quiz</a></nav>
+<p class="meta"><b>Mashhour Al-Salmi</b> &nbsp;·&nbsp; <b lang="ar" dir="rtl">مشهور السلمي</b></p>
+</div>
+<div class="hv" id="hv"><noscript><img alt="3D block model of a graben" style="width:100%;height:100%;object-fit:contain" src="data:image/png;base64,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"></noscript></div>
+</header></div>
+<div class="strata"></div>
+
+<main class="wrap">
+<section class="s" id="learn">
+<p class="k rv" data-t="lk">01 · LEARN</p><h2 class="rv" data-t="lh">Rock under pressure</h2><p class="rv" data-t="lp">Structural geology studies how rock bends and breaks under stress. The stress comes mostly from the slow movement of tectonic plates, and it comes in three kinds.</p>
+<div class="cards rv">
+<div class="card"><svg viewBox="0 0 76 38"><path d="M30 19H6m0 0 8-7m-8 7 8 7M46 19h24m0 0-8-7m8 7-8 7"/></svg><h3 data-t="c_t">Tension</h3><p data-t="c_td">Pulls rock apart. The crust stretches and thins.</p></div>
+<div class="card"><svg viewBox="0 0 76 38"><path d="M6 19h24m0 0-8-7m8 7-8 7M70 19H46m0 0 8-7m-8 7 8 7"/></svg><h3 data-t="c_c">Compression</h3><p data-t="c_cd">Pushes rock together. The crust shortens and thickens.</p></div>
+<div class="card"><svg viewBox="0 0 76 38"><path d="M6 12h34m0 0-7-6m7 6-7 6M70 26H36m0 0 7-6m-7 6 7 6"/></svg><h3 data-t="c_s">Shear</h3><p data-t="c_sd">One side of the rock slides past the other.</p></div>
+</div>
+<div class="rows rv">
+<div class="row"><b data-t="b1">Divergent</b><span data-t="c_t">Tension</span><span data-t="x1">Normal faults, grabens, rifts</span></div>
+<div class="row"><b data-t="b2">Convergent</b><span data-t="c_c">Compression</span><span data-t="x2">Reverse faults, thrusts, folds</span></div>
+<div class="row"><b data-t="b3">Transform</b><span data-t="c_s">Shear</span><span data-t="x3">Strike-slip faults</span></div>
+</div>
+<p class="rv" data-t="ldef"><b>Fault</b>: a fracture along which rock has moved. <b>Fold</b>: a bend in rock layers that did not break. On a tilted fault, the block above is the <b>hanging wall</b> and the block below is the <b>footwall</b>.</p>
+</section>
+
+<section class="s" id="plates">
+<p class="k rv" data-t="pk">02 · PLATE MOTION</p><h2 class="rv" data-t="ph">What moves the plates?</h2><p class="rv" data-t="pp">Earth’s rigid outer shell is broken into plates that ride on the slowly flowing mantle. They move a few centimeters a year, about as fast as fingernails grow.</p>
+<div class="sc rv"><svg class="dia" viewBox="0 0 640 270" role="img" aria-label="Mantle convection and plate motion">
+<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d0622c"/><stop offset="1" stop-color="#5e1f16"/></linearGradient><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f0b04a"/></marker></defs>
+<rect y="92" width="640" height="178" fill="url(#mg)"/>
+<path d="M20 70H470L585 150L565 166L452 92H20z" fill="#5f7a99"/><path d="M470 44H620V92H502L470 70z" fill="#a08a6a"/>
+<path d="M545 44L560 22L575 44z" fill="#6b4f45"/><path d="M150 70L170 56L190 70z" fill="#3c4048"/>
+<path class="fl" d="M170 190a150 55 0 1 1 300 0a150 55 0 1 1-300 0" fill="none" stroke="#f0b04a" stroke-width="3"/>
+<g stroke="#f0b04a" stroke-width="3" marker-end="url(#ah)"><path d="M150 36H105"/><path d="M190 36H235"/><path d="M300 36H380"/></g>
+<g text-anchor="middle"><text x="170" y="16" data-t="pl_ridge">Mid-ocean ridge</text><text x="560" y="14" data-t="pl_vol">Volcano</text><text x="300" y="85" data-t="pl_oc">Oceanic plate</text><text x="560" y="74" data-t="pl_co">Continental plate</text><text x="92" y="194" data-t="pl_hot">Hot rock rises</text><text x="548" y="226" data-t="pl_cool">Cool rock sinks</text><text x="320" y="194" data-t="pl_conv">Mantle convection</text><text x="456" y="116" data-t="pl_tr">Trench</text></g>
+</svg></div>
+<div class="cards rv" id="forces"></div>
+<div class="rows rv" id="prows"></div>
+</section>
+
+<section class="s" id="folds">
+<p class="k rv" data-t="fk">03 · FOLD ANATOMY</p><h2 class="rv" data-t="fh">Anatomy of a fold</h2><p class="rv" data-t="fp">Drag the slider to watch flat layers buckle into a fold, then read the labels and the amber axial plane.</p>
+<div class="stage rv">
+<div class="view" id="v3"><div class="hint" data-t="drag">Drag to rotate</div></div>
+<div class="ctl"><button id="fa"></button><button id="fs"></button><button id="fplay" class="pri"></button><input type="range" id="fsl" min="0" max="100" value="0" aria-label="Movement"></div>
+<div class="cap" id="fcap"></div>
+</div>
+<dl class="defs rv" id="fdefs"></dl>
+</section>
+
+<section class="s" id="rheo">
+<p class="k rv" data-t="rk">04 · ROCK BEHAVIOUR</p><h2 class="rv" data-t="rh2">Break or bend?</h2><p class="rv" data-t="rp">Whether rock fractures into a fault or flows into a fold depends on temperature, pressure and how fast it is squeezed. Slide the depth control down into the crust and watch the stress–strain curve change. Values are approximate, for quartz-rich crust.</p>
+<div class="stage rv"><canvas id="rc" style="height:270px"></canvas>
+<div class="ctl"><label for="rsl" data-t="depth">Depth</label><input type="range" id="rsl" min="0" max="100" value="10"></div>
+<div class="cap" id="rcap"></div></div>
+</section>
+
+<section class="s" id="measure">
+<p class="k rv" data-t="sdk">05 · MEASURE</p><h2 class="rv" data-t="sdh">Strike and dip</h2><p class="rv" data-t="sdp">Geologists describe every tilted layer or fault plane with two measurements. Strike is the compass direction of the line where the plane meets a horizontal surface. Dip is the steepest angle the plane tilts down from horizontal, at 90 degrees to the strike. Right-hand rule: face along the strike direction and the plane dips to your right. Move the sliders to tilt the plane.</p>
+<div class="stage rv"><div class="view" id="v4"><div class="hint" data-t="drag">Drag to rotate</div></div>
+<div class="sdc"><label for="ssl" data-t="stk">Strike</label><input type="range" id="ssl" min="0" max="359" value="45"><label for="dsl" data-t="dip">Dip</label><input type="range" id="dsl" min="0" max="89" value="30"></div>
+<div class="ro" id="sdout"></div></div>
+</section>
+
+<section class="s" id="models">
+<p class="k rv" data-t="mk">06 · EXPLORE</p><h2 class="rv" data-t="mh">Thirteen models, one idea</h2><p class="rv" data-t="mp">Pick a model, then press Play or drag the slider. Drag the 3D view to rotate it. Gold arrows show the force. The yellow road shows how the ground is offset.</p>
+<div class="stage rv">
+<div class="view" id="v1"><div class="hint" data-t="drag">Drag to rotate</div></div>
+<div class="ctl"><button id="play" class="pri"></button><button id="eq"></button><input type="range" id="sl" min="0" max="100" value="0" aria-label="Movement"></div>
+<div class="cap" id="cap"></div><div class="info" id="info"></div>
+</div>
+<div id="tabs"></div>
+</section>
+
+<section class="s" id="quiz">
+<p class="k rv" data-t="qk">07 · TEST</p><h2 class="rv" data-t="qh">What are you looking at?</h2><p class="rv" data-t="qp">Watch the movement, then name it.</p>
+<div class="stage rv">
+<div id="qmain"><div class="dots" id="dots"></div><div class="q" id="qn"></div><div class="view" id="v2" style="height:min(82vw,500px);min-height:320px"></div><div class="opts" id="op"></div><div class="fb" id="fb" aria-live="polite"></div></div>
+<div id="qend" class="info" hidden></div>
+</div>
+</section>
+
+<section class="s" id="sheet">
+<p class="k rv" data-t="shk">08 · SUMMARY</p><h2 class="rv" data-t="shh">Cheat sheet</h2><p class="rv" data-t="shp">Tap any row to jump to its 3D model.</p>
+<div class="rows rv" id="sheetrows"></div>
+</section>
+
+<section class="s" id="refs">
+<h2 class="rv" data-t="rh">References</h2>
+<ul class="mute"><li>Haakon Fossen, Structural Geology, Cambridge University Press.</li><li>Tarbuck &amp; Lutgens, Earth: An Introduction to Physical Geology.</li><li>USGS: pages on faults and plate tectonics.</li></ul>
+<p class="mute" data-t="rn">Check the latest editions before citing them.</p>
+</section>
+<footer><p><b>Mashhour Al-Salmi &nbsp;·&nbsp; <span lang="ar" dir="rtl">مشهور السلمي</span></b></p><p data-t="foot2">Course project for Advanced Structural Geology (الجيولوجيا البنائية المتقدمة). The models are simplified for teaching; real angles and sizes vary in nature.</p></footer>
+</main>
+
+<script>addEventListener('error',function(e){if(!e.message)return;var b=document.getElementById('errbar');if(b)b.hidden=false;document.documentElement.classList.remove('js')})</script>
+<script>
+document.documentElement.classList.add('js');
+let L=0;const $=s=>document.querySelector(s);
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const COL=[[96,112,136],[112,146,128],[160,118,80],[120,140,84]],PL=[100,118,140];
+/* ---- noise and terrain ---- */
+const hs=(i,j)=>{const h=Math.sin(i*127.1+j*311.7)*43758.5453;return h-Math.floor(h)},sm=t=>t*t*(3-2*t);
+const vn=(x,z)=>{const i=Math.floor(x),j=Math.floor(z),u=sm(x-i),v=sm(z-j);return hs(i,j)*(1-u)*(1-v)+hs(i+1,j)*u*(1-v)+hs(i,j+1)*(1-u)*v+hs(i+1,j+1)*u*v};
+const fbm=(x,z)=>vn(x,z)*.55+vn(x*2.1+5,z*2.1+2)*.3+vn(x*4.3+1,z*4.3+9)*.15;
+const rdg=(x,z)=>1-Math.abs(2*fbm(x,z)-1);
+const hgt=(x,z)=>.62*rdg(x*.6+3,z*.6+7)+.18*fbm(x*1.7,z*1.7)+.07*fbm(x*5.2,z*5.2)-.25;
+const tcol=(e,ny)=>{const g=[84,112,72],t=[142,128,86],r=[124,118,112],s=[238,240,243];
+ const w=[58,100,126],c=e<-.09?w:e<-.04?g:e<.14?mix(g,t,(e+.04)/.18):e<.36?mix(t,r,(e-.14)/.22):mix(r,s,Math.min(1,(e-.36)/.1));
+ return ny<.82?mix(c,[108,102,96],Math.min(1,(.82-ny)*3)):c};
+const LD=(()=>{const v=[-.45,.75,.5],l=Math.hypot(...v);return v.map(q=>q/l)})();
+function tgrid(F,x0,x1,z0,z1,nx,nz,Y,g,eOf,sh){const P=[];
+ for(let i=0;i<=nx;i++){P[i]=[];for(let j=0;j<=nz;j++){const x=x0+(x1-x0)*i/nx,z=z0+(z1-z0)*j/nz;P[i][j]=[x,Y(x,z),z]}}
+ for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const a=P[i][j],b=P[i+1][j],c=P[i+1][j+1],d=P[i][j+1],x=(a[0]+c[0])/2,z=(a[2]+c[2])/2,y=(a[1]+b[1]+c[1]+d[1])/4,e=.2,
+  gx=(Y(x+e,z)-Y(x-e,z))/(2*e),gz=(Y(x,z+e)-Y(x,z-e))/(2*e);let n=[-gx,1,-gz];const l=Math.hypot(...n);n=n.map(q=>q/l);
+  const cav=Math.max(.68,Math.min(1.12,1-((Y(x+.3,z)+Y(x-.3,z)+Y(x,z+.3)+Y(x,z-.3))/4-y)*1.4)),jt=.88+.14*hs(Math.floor(x*9),Math.floor(z*9))+.14*vn(x*7,z*7);
+  let sd=1;if(sh){for(let s=.12;s<1.6;s+=.14){const px=x+LD[0]*s,pz=z+LD[2]*s;if(px<x0||px>x1||pz<z0||pz>z1)break;if(Y(px,pz)>y+LD[1]*s+.01){sd=.5;break}}}
+  F.push({p:[a,b,c,d],n,c:tcol(eOf(y,x,z),n[1]).map(v=>Math.min(255,v*cav*jt*sd)),b:0,ns:1,g})}}
+/* ---- solids ---- */
+function prism(F,poly,dep,col,o,b,sk,ns){
+ let A=0;poly.forEach((p,i)=>{const q=poly[(i+1)%poly.length];A+=p[0]*q[1]-q[0]*p[1]});if(A<0)poly=poly.slice().reverse();
+ const h=dep/2,P=(p,z)=>[p[0]+o[0],p[1]+o[1],z+o[2]],n=poly.length;
+ F.push({p:poly.map(p=>P(p,h)),n:[0,0,1],c:col,b,ns});F.push({p:poly.map(p=>P(p,-h)),n:[0,0,-1],c:col,b,ns});
+ for(let i=0;i<n;i++){const a=poly[i],c=poly[(i+1)%n],dx=c[0]-a[0],dy=c[1]-a[1],l=Math.hypot(dx,dy);
+  if(l<1e-6||(Math.abs(dy)<1e-9&&sk&&sk.includes(a[1])))continue;F.push({p:[P(a,-h),P(c,-h),P(c,h),P(a,h)],n:[dy/l,-dx/l,0],c:col,b,ns})}}
+const mant=(F,x0,x1,top,dep)=>[[-1.3,[120,40,28]],[-.8,[160,64,36]],[-.3,[205,98,44]]].forEach(([y,c],i)=>{const t=i<2?y+.5:top;if(t>y)prism(F,[[x0,y],[x1,y],[x1,Math.min(t,top)],[x0,Math.min(t,top)]],dep,c,[0,0,0],-4,[])});
+const tree=(C,x,z,y,b,rr)=>{const r=.045+.03*rr,h=.15+.11*rr,tp=[x,y+h,z],bs=[0,1,2].map(i=>{const a=i*2.094+rr*6;return[x+r*Math.cos(a),y,z+r*Math.sin(a)]}),col=[30+rr*20,70+rr*40,44+rr*14];
+ for(let i=0;i<3;i++){const p=bs[i],q=bs[(i+1)%3],u=[q[0]-p[0],q[1]-p[1],q[2]-p[2]],v=[tp[0]-p[0],tp[1]-p[1],tp[2]-p[2]];let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const l=Math.hypot(...n);n=n.map(a=>a/l);
+  if(n[0]*((p[0]+q[0])/2-x)+n[2]*((p[2]+q[2])/2-z)<0)n=n.map(a=>-a);C.push({p:[p,q,tp],n,c:col,b:.1,ns:1,g:b})}};
+/* ---- fault models (static terrain blocks, moved by offsets) ---- */
+const fm=g=>{let C;const build=()=>{C=[];const fl=g.f,nb=fl.length+1,dep=g.dep||2,h=dep/2,M=20;
+ for(let b=0;b<nb;b++){const sl=b?fl[b-1].k:0,sr=b<nb-1?fl[b].k:0,
+  xl=y=>b?fl[b-1].x+sl*(Math.min(y,2)-1):-2,xr=y=>b<nb-1?fl[b].x+sr*(Math.min(y,2)-1):2,
+  yb=(k,x,z)=>k?k==8?2+hgt(x,z):k*.25+.05*(vn(x*1.2+k*4,z*1.2+k)-.5):0;
+  for(let k=0;k<8;k++){const y0=k*.25,y1=y0+.25,br=(k&1?.93:1.05)*(.78+.22*k/7),c=COL[k>>1].map(v=>Math.min(255,v*br));
+   for(const s of[1,-1]){const z=s*h;
+    for(let j=0;j<M;j++){const f0=j/M,f1=(j+1)/M,xa=xl(y0)+(xr(y0)-xl(y0))*f0,xb=xl(y0)+(xr(y0)-xl(y0))*f1,xc=xl(y1)+(xr(y1)-xl(y1))*f1,xd=xl(y1)+(xr(y1)-xl(y1))*f0,bv=.84+.32*vn(xa*5+k*1.7,k*2.7+s*3+z);
+     C.push({p:[[xa,yb(k,xa,z),z],[xb,yb(k,xb,z),z],[xc,yb(k+1,xc,z),z],[xd,yb(k+1,xd,z),z]],n:[0,0,s],c:c.map(v=>Math.min(255,v*bv)),b:0,ns:1,g:b})}}
+   for(const s of[-1,1]){const xf=s<0?xl:xr,kk=s<0?sl:sr,hh=Math.hypot(1,kk),P=(j,kq)=>{const z=-h+dep*j/12,y=yb(kq,xf(kq*.25),z);return[xf(y),y,z]};
+    for(let j=0;j<12;j++){const bv=.8+.28*vn(j*.9+k*2.1,k*3.3+s*5);
+     C.push({p:[P(j,k),P(j+1,k),P(j+1,k+1),P(j,k+1)],n:[s/hh,-s*kk/hh,0],c:c.map(v=>Math.min(255,v*bv*.9)),b:0,ns:1,g:b})}}}
+  tgrid(C,xl(2),xr(2),-h,h,Math.max(2,Math.round((xr(2)-xl(2))/.17)),Math.round(dep*6),(x,z)=>2+hgt(x,z),b,y=>(y-2.27)*1.5,1);
+  for(let tx=xl(2)+.12;tx<xr(2)-.1;tx+=.3)for(let tz=-h+.12;tz<h-.1;tz+=.3){const q1=hs(tx*17,tz*13),q2=hs(tx*5+3,tz*7+1),px=tx+(q1-.5)*.2,pz=tz+(q2-.5)*.2,py=2+hgt(px,pz),sl=Math.abs(hgt(px+.1,pz)-hgt(px-.1,pz))/.2;
+   if(py-2>.22&&py-2<.34&&sl<.95&&q1<.8)tree(C,px,pz,py,b,q2)}
+  for(let x=xl(2);x<xr(2)-.01;x+=.25){const x2=Math.min(x+.25,xr(2)),q=(xx,z)=>[xx,2+hgt(xx,z)+.015,z];
+   C.push({p:[q(x,-.07),q(x2,-.07),q(x2,.07),q(x,.07)],n:[0,1,0],c:[250,222,120],b:.4,ns:1,g:b})}}};
+ return t=>{if(!C)build();const off=g.off(t);return{F:C,off,arr:g.arr,w:3.5,lab:g.lab.map(l=>[l[1]+off[l[0]][0],l[2]+off[l[0]][1]+.45,off[l[0]][2]+1,l[3]])}}};
+const dip=(mv,k,D)=>t=>{const n=Math.hypot(k,1),s=D*t/2,dx=mv*s*k/n,dy=mv*s/n;return[[dx,dy,0],[-dx,-dy,0]]};
+const out=[{a:[-2.3,1,0],d:[-1,0,0]},{a:[2.3,1,0],d:[1,0,0]}],inn=[{a:[-3.4,1,0],d:[1,0,0]},{a:[3.4,1,0],d:[-1,0,0]}];
+const HW=['Hanging wall','الجدار المعلّق'],FW=['Footwall','الجدار السفلي'];
+const strk=sg=>fm({f:[{x:0,k:0}],dep:2.4,off:t=>{const s=.6*t*sg;return[[0,0,s],[0,0,-s]]},arr:[{a:[-1.1,2.7,-1.1],d:[0,0,1]},{a:[1.1,2.7,1.1],d:[0,0,-1]}],lab:[[0,-1.1,2.4,['Block A','الكتلة أ']],[1,1.1,2.4,['Block B','الكتلة ب']]]});
+/* ---- folds ---- */
+const fold=sg=>t=>{const F=[],N=34,W=4*(1-.2*t),A=.5*t*sg,w=2*Math.PI/W,fy=x=>2+A*Math.cos(w*x);
+ for(let i=0;i<8;i++)for(let j=0;j<N;j++){const x=(j/(N-1)-.5)*W,th=i?Math.atan(-A*w*Math.sin(w*x)):0,cs=Math.cos(th),sn=Math.sin(th),tp0=.25+A*Math.cos(w*x),h=i?.125:(tp0+1)/2,yc=i?i*.25+.125+A*Math.cos(w*x):(tp0-1)/2,hw=W/N*.63;
+  const R=(u,v)=>[x+u*cs-v*sn,yc+u*sn+v*cs],q=[R(-hw,-h),R(hw,-h),R(hw,h),R(-hw,h)],br=(i&1?.93:1.05)*(.78+.22*i/7)*(.92+.16*vn(j*.5,i*3.3)),c=COL[i>>1].map(v=>Math.min(255,v*br));
+  const f=(a,bb,n)=>F.push({p:[[a[0],a[1],-1],[bb[0],bb[1],-1],[bb[0],bb[1],1],[a[0],a[1],1]],n,c,b:0,ns:1});
+  F.push({p:q.map(p=>[p[0],p[1],1]),n:[0,0,1],c,b:0,ns:1});F.push({p:q.map(p=>[p[0],p[1],-1]),n:[0,0,-1],c,b:0,ns:1});
+  if(i==7)f(q[3],q[2],[-sn,cs,0]);if(i==0)f(q[0],q[1],[sn,-cs,0]);if(j==0)f(q[0],q[3],[-cs,-sn,0]);if(j==N-1)f(q[1],q[2],[cs,sn,0])}
+ tgrid(F,-W/2,W/2,-1,1,26,10,(x,z)=>fy(x)+.12*hgt(x*1.3,z*1.3),0,(y,x,z)=>1.5*(hgt(x*1.3,z*1.3)-.27));
+ const ax=s=>F.push({p:[[0,-.7,-1.15],[0,2.9,-1.15],[0,2.9,1.15],[0,-.7,1.15]],n:[s,0,0],c:[240,176,74],b:8,a:.2,st:'rgba(240,176,74,.9)'});ax(1);ax(-1);
+ const nm=sg>0;
+ return{F,arr:inn,w:3.5,lab:[[0,fy(0)+.5,1.2,nm?['Hinge (crest)','المفصل (القمة)']:['Hinge (trough)','المفصل (القاع)']],[-1.4,fy(-1.4)+.5,1.2,['Limb','الجناح']],[1.4,fy(1.4)+.5,1.2,['Limb','الجناح']],[0,-.95,1.2,['Axial plane','المستوى المحوري']],[0,1,1.2,nm?['Core: oldest rocks','القلب: أقدم الصخور']:['Core: youngest rocks','القلب: أحدث الصخور']]]}};
+/* ---- plate models ---- */
+const divM=t=>{const F=[],s=1.1*t;mant(F,-4.4,4.4,0,2);
+ prism(F,[[-3.2-s,0],[-s,0],[-s,.6],[-3.2-s,.6]],2,PL,[0,0,0],0);prism(F,[[s,0],[3.2+s,0],[3.2+s,.6],[s,.6]],2,PL,[0,0,0],0);
+ if(s>.02)prism(F,[[-s,0],[s,0],[s,.6],[-s,.6]],2,[48,52,62],[0,0,0],0);
+ return{F,w:4.8,arr:[{a:[-1.7,1.1,0],d:[-1,0,0]},{a:[1.7,1.1,0],d:[1,0,0]}],lab:[[-2.2-s,.3,1,['Plate A','الصفيحة أ']],[2.2+s,.3,1,['Plate B','الصفيحة ب']],[0,-.6,1,['Mantle','الوشاح']],[0,.95,1,['New crust','قشرة جديدة']]]}};
+const convM=t=>{const F=[],a=35*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),xc=-.6,th=.4;mant(F,-4.4,4.4,.3,2);
+ const P=[xc,.7],B=[P[0]-th*sa,P[1]-th*ca],u=(B[1]-.3)/sa,Q=[B[0]+u*ca,.3],Ln=.05+3.2*t;
+ prism(F,[[-4.4,.3],Q,[B[0]+Ln*ca,B[1]-Ln*sa],[P[0]+Ln*ca,P[1]-Ln*sa],P,[-4.4,.7]],2.06,[84,110,150],[0,0,0],2);
+ prism(F,[P,[xc,1],[4.4,1],[4.4,.3],[xc+.4*ca/sa,.3]],2,[150,132,106],[0,0,0],0,[1],1);
+ const pk=.9*Math.min(1,Math.max(0,(t-.15)/.5));
+ const Y=(x,z)=>{const u=(x-xc)/(4.4-xc),v=(z+1)/2,w=Math.min(1,u*5,(1-u)*5,v*5,(1-v)*5);return 1+w*((.1+.5*t)*rdg(x*.7+1,z*.7)*1.6+pk*Math.exp(-((x-1.65)**2+z*z)/.35))};
+ tgrid(F,xc,4.4,-1,1,28,10,Y,0,y=>(y-1)*.45);
+ return{F,w:4.8,arr:[{a:[-3.6,1.3,0],d:[1,0,0]}],lab:[[-2.8,1.0,1,['Oceanic plate','صفيحة محيطية']],[2.8,2.1,1,['Continental plate','صفيحة قارية']],[2.9,-.5,1,['Mantle','الوشاح']]]}};
+const trM=t=>{const F=[],s=.6*t;mant(F,-3.4,3.4,0,4.6);
+ prism(F,[[-3,0],[0,0],[0,.8],[-3,.8]],3,PL,[0,0,s],0,[]);prism(F,[[0,0],[3,0],[3,.8],[0,.8]],3,[150,128,98],[0,0,-s],0,[]);
+ F.push({p:[[-3,.82,-.09],[0,.82,-.09],[0,.82,.09],[-3,.82,.09]].map(p=>[p[0],p[1],p[2]+s]),n:[0,1,0],c:[245,245,245],b:.4,ns:1});
+ F.push({p:[[0,.82,-.09],[3,.82,-.09],[3,.82,.09],[0,.82,.09]].map(p=>[p[0],p[1],p[2]-s]),n:[0,1,0],c:[245,245,245],b:.4,ns:1});
+ return{F,w:4,arr:[{a:[-1.5,1.3,-1.2],d:[0,0,1]},{a:[1.5,1.3,1.2],d:[0,0,-1]}],lab:[[-1.5,.4,s+1.5,['Plate A','الصفيحة أ']],[1.5,.4,-s+1.5,['Plate B','الصفيحة ب']]]}};
+const colM=t=>{const F=[],r=.3+.9*t;mant(F,-4.4,4.4,0,2);
+ prism(F,[[-4.4,0],[4.4,0],[4.4,.8],[-4.4,.8]],2,[150,132,106],[0,0,0],0,[.8],1);
+ prism(F,[[-2.2,0],[2.2,0],[0,-r]],2.06,[120,100,80],[0,0,0],2,[0]);
+ const Y=(x,z)=>{const u=(x+4.4)/8.8,v=(z+1)/2,w=Math.min(1,u*8,(1-u)*8,v*5,(1-v)*5);return .8+w*(.08+1.5*t*Math.exp(-x*x/3))*(.4+.9*rdg(x*.8+2,z*.8))};
+ tgrid(F,-4.4,4.4,-1,1,30,8,Y,0,y=>(y-.8)*.4);
+ return{F,w:4.8,arr:[{a:[-4,1.3,0],d:[1,0,0]},{a:[4,1.3,0],d:[-1,0,0]}],lab:[[-3,.4,1,['Continent A','قارة أ']],[3,.4,1,['Continent B','قارة ب']],[0,2.9,1,['Mountain range','سلسلة جبلية']],[0,-r-.3,1,['Crustal root','جذر القشرة']]]}};
+/* strike and dip model */
+const SD={st:45,dp:30};
+const sdM=()=>{const F=[],ph=SD.st*Math.PI/180,de=SD.dp*Math.PI/180,sv=[Math.sin(ph),0,-Math.cos(ph)],dd=[Math.cos(ph),0,Math.sin(ph)],dn=[dd[0]*Math.cos(de),-Math.sin(de),dd[2]*Math.cos(de)];
+ let n=[sv[1]*dn[2]-sv[2]*dn[1],sv[2]*dn[0]-sv[0]*dn[2],sv[0]*dn[1]-sv[1]*dn[0]];const nl=Math.hypot(...n);n=n.map(v=>v/nl);if(n[1]<0)n=n.map(v=>-v);
+ const A=2.1,B=1.5,TH=.3,L3=(a,u,b,v,k,c)=>[a*sv[0]+b*dn[0]*0+u*dn[0]+k*n[0],a*sv[1]+u*dn[1]+k*n[1],a*sv[2]+u*dn[2]+k*n[2]];
+ const P=(a,u,k)=>[a*sv[0]+u*dn[0]+k*n[0],a*sv[1]+u*dn[1]+k*n[1],a*sv[2]+u*dn[2]+k*n[2]],sg=[[-1,-1],[1,-1],[1,1],[-1,1]];
+ const top=sg.map(q=>P(q[0]*A,q[1]*B,0)),bot=sg.map(q=>P(q[0]*A,q[1]*B,-TH)),neg=n.map(v=>-v);
+ F.push({p:top,n,c:[208,172,110],b:0,ns:1});F.push({p:bot.slice().reverse(),n:neg,c:[150,112,78],b:0,ns:1});
+ const sn=[[0,-1],[1,0],[0,1],[-1,0]];
+ for(let i=0;i<4;i++){const j=(i+1)%4,nn=i%2?[sv[0]*(i==1?1:-1),sv[1]*(i==1?1:-1),sv[2]*(i==1?1:-1)]:[dn[0]*(i==2?1:-1),dn[1]*(i==2?1:-1),dn[2]*(i==2?1:-1)];
+  F.push({p:[top[i],top[j],bot[j],bot[i]],n:nn,c:[160,118,80],b:0,ns:1})}
+ for(let k=-2;k<=2;k++)F.push({p:[P(-A,B*k*.4-.03,.012),P(A,B*k*.4-.03,.012),P(A,B*k*.4+.03,.012),P(-A,B*k*.4+.03,.012)],n,c:[150,112,78],b:.3,ns:1});
+ F.push({p:[[-2.7,0,-2.7],[2.7,0,-2.7],[2.7,0,2.7],[-2.7,0,2.7]],n:[0,1,0],c:[79,179,187],b:0,a:.2,st:'rgba(79,179,187,.8)'});
+ F.push({p:[[-2.7,0,2.7],[2.7,0,2.7],[2.7,0,-2.7],[-2.7,0,-2.7]],n:[0,-1,0],c:[79,179,187],b:0,a:.2,st:'rgba(79,179,187,.8)'});
+ const Q=(a,u,k)=>[a*sv[0]+u*dd[0],.04,a*sv[2]+u*dd[2]];
+ F.push({p:[Q(-2.7,-.05),Q(2.7,-.05),Q(2.7,.05),Q(-2.7,.05)],n:[0,1,0],c:[240,176,74],b:.6,ns:1});
+ const a0=P(-.2,-.6,.36);
+ return{F,w:3.8,arr:[{a:a0,d:[dn[0]*1.3,dn[1]*1.3,dn[2]*1.3]}],lab:[[0,.05,-3.1,['N','شمال']],[3.1,.05,0,['E','شرق']],[0,.05,3.1,['S','جنوب']],[-3.1,.05,0,['W','غرب']],[sv[0]*2.9,.2,sv[2]*2.9,['Strike','الاتجاه']],[a0[0]+dn[0]*1.6,a0[1]+dn[1]*1.6+.15,a0[2]+dn[2]*1.6,['Dip','الميل']]]}};
+const T2={sd:{m:sdM}};
+/* ---- content ---- */
+const GR=[['PLATE BOUNDARIES','حدود الصفائح'],['FAULTS','الصدوع'],['FOLDS','الطيّات']];
+const T={
+divergent:{g:0,n:['Divergent boundary','حد تباعدي'],st:['Tension','شد'],ex:['Mid-Atlantic Ridge, Red Sea, East African Rift','حيد وسط الأطلسي، البحر الأحمر، الأخدود الأفريقي'],cue:['New crust forms in the gap','تتكوّن قشرة جديدة في الفراغ'],
+ d:['Two plates move apart. Magma rises into the gap and cools into new crust, as at a mid-ocean ridge or a continental rift.','تتحرك صفيحتان مبتعدتين عن بعضهما. يصعد الماغما في الفراغ ويبرد مكوّناً قشرة جديدة، كما في الحيود المحيطية والأخاديد القارية.'],m:divM},
+convergent:{g:0,n:['Convergent boundary (subduction)','حد تقاربي (اندساس)'],st:['Compression','ضغط'],ex:['Andes (Nazca plate under South America)','جبال الأنديز (صفيحة نازكا تحت أمريكا الجنوبية)'],cue:['One plate sinks, mountains and volcanoes rise','صفيحة تنزل وترتفع الجبال والبراكين'],
+ d:['A dense oceanic plate sinks beneath a continental plate. The sinking slab melts at depth and feeds volcanoes, while the continent is squeezed up into mountains.','تنغمر صفيحة محيطية كثيفة تحت صفيحة قارية. تنصهر الصفيحة الغاطسة في العمق وتغذي البراكين، وتُضغط القارة فترتفع جبالاً.'],m:convM},
+collision:{g:0,n:['Continental collision','تصادم قاري'],st:['Compression','ضغط'],ex:['Himalayas (India and Eurasia)','جبال الهيمالايا (الهند وأوراسيا)'],cue:['Neither plate sinks; crust thickens and mountains rise','لا تغوص أي صفيحة؛ تسمك القشرة وترتفع الجبال'],
+ d:['Two continents collide. Both are too light to sink deeply, so the crust crumples, thickens and is pushed up into a huge mountain range with a deep root.','تتصادم قارتان. كلتاهما خفيفة فلا تغوصان عميقاً، فتتجعد القشرة وتسمك وتُدفع إلى الأعلى مكوّنة سلسلة جبال ضخمة لها جذر عميق.'],m:colM},
+transform:{g:0,n:['Transform boundary','حد تحويلي'],st:['Shear','قص'],ex:['San Andreas Fault, Dead Sea Transform','صدع سان أندرياس، صدع البحر الميت'],cue:['Plates slide sideways; crust is neither made nor destroyed','تنزلق الصفائح جانبياً دون تكوّن قشرة أو فنائها'],
+ d:['Two plates slide horizontally past each other. Crust is not created or destroyed. Stress builds up and is released as earthquakes.','تنزلق صفيحتان أفقياً بمحاذاة بعضهما. لا تتكوّن قشرة ولا تُفنى. يتراكم الإجهاد ثم يتحرر على شكل زلازل.'],m:trM},
+normal:{g:1,n:['Normal fault','صدع عادي'],st:['Tension','شد'],ex:['Basin and Range (USA), East African Rift','الحوض والمدى (أمريكا)، الأخدود الأفريقي'],cue:['Hanging wall goes down','الجدار المعلّق ينزل'],
+ d:['The hanging wall slides down relative to the footwall. The crust stretches and gets longer.','ينزلق الجدار المعلّق إلى الأسفل بالنسبة للجدار السفلي. تتمدد القشرة وتصبح أطول.'],
+ m:fm({f:[{x:0,k:.5}],off:dip(-1,.5,1.1),arr:out,lab:[[0,-1.1,2.4,HW],[1,1.1,2.4,FW]]})},
+reverse:{g:1,n:['Reverse fault','صدع عكسي'],st:['Compression','ضغط'],ex:['Zagros Mountains','جبال زاغروس'],cue:['Hanging wall goes up (steep dip)','الجدار المعلّق يصعد (ميل شديد)'],
+ d:['The hanging wall moves up over the footwall. The crust shortens and thickens. The fault plane is steep.','يصعد الجدار المعلّق فوق الجدار السفلي. تقصر القشرة وتسمك. ميل مستوى الصدع شديد.'],
+ m:fm({f:[{x:0,k:.5}],off:dip(1,.5,1.1),arr:inn,lab:[[0,-1.1,2.4,HW],[1,1.1,2.4,FW]]})},
+thrust:{g:1,n:['Thrust fault','صدع دفعي'],st:['Compression','ضغط'],ex:['Himalayas','جبال الهيمالايا'],cue:['Reverse fault with a gentle dip','صدع عكسي بميل منخفض'],
+ d:['A reverse fault with a low dip (under about 45 degrees). Huge slices of rock can be pushed over others for long distances.','صدع عكسي ميله منخفض (أقل من نحو 45 درجة). قد تُدفع كتل ضخمة من الصخر فوق غيرها لمسافات طويلة.'],
+ m:fm({f:[{x:0,k:1.6}],off:dip(1,1.6,1.5),arr:inn,lab:[[0,-1.2,2.4,HW],[1,1.2,2.4,FW]]})},
+strike_l:{g:1,n:['Left-lateral strike-slip fault','صدع انزلاقي يساري'],st:['Shear','قص'],ex:['Dead Sea Transform','صدع البحر الميت'],cue:['Stand on one side: the other side moves left','قف على جانب: الجانب الآخر يتحرك إلى يسارك'],
+ d:['The fault is nearly vertical and the blocks slide horizontally, so the yellow road is offset. Looking across the fault, the opposite block moves to the left (sinistral).','الصدع شبه رأسي وتنزلق الكتلتان أفقياً فيُزاح الطريق الأصفر. عند النظر عبر الصدع تتحرك الكتلة المقابلة إلى اليسار (يساري).'],m:strk(1)},
+strike_r:{g:1,n:['Right-lateral strike-slip fault','صدع انزلاقي يميني'],st:['Shear','قص'],ex:['San Andreas Fault','صدع سان أندرياس'],cue:['Stand on one side: the other side moves right','قف على جانب: الجانب الآخر يتحرك إلى يمينك'],
+ d:['Same idea, opposite direction. Looking across the fault, the opposite block moves to the right (dextral).','الفكرة نفسها بالاتجاه المعاكس. عند النظر عبر الصدع تتحرك الكتلة المقابلة إلى اليمين (يميني).'],m:strk(-1)},
+graben:{g:1,n:['Graben','أخدود انهدامي (غرابن)'],st:['Tension','شد'],ex:['Rhine Graben, rift valleys of East Africa','أخدود الراين، الأودية الصدعية في شرق أفريقيا'],cue:['Middle block drops between two normal faults','الكتلة الوسطى تهبط بين صدعين عاديين'],
+ d:['Two normal faults dip toward each other and the block between them drops down, forming a rift valley.','يميل صدعان عاديان نحو بعضهما فتهبط الكتلة التي بينهما مكوّنة وادياً صدعياً.'],
+ m:fm({f:[{x:-1,k:-.5},{x:1,k:.5}],off:t=>{const s=1.1*t;return[[-.5*s,0,0],[0,-s,0],[.5*s,0,0]]},arr:out,lab:[[1,0,2.4,['Graben','الأخدود']]]})},
+horst:{g:1,n:['Horst','حِرف (هورست)'],st:['Tension','شد'],ex:['Black Forest and Vosges, beside the Rhine Graben','الغابة السوداء وفوج، على جانبي أخدود الراين'],cue:['Middle block stays high between two normal faults','الكتلة الوسطى تبقى مرتفعة بين صدعين عاديين'],
+ d:['Two normal faults dip away from each other. The outer blocks drop, so the block between them stands as a raised ridge.','يميل صدعان عاديان بعيداً عن بعضهما. تهبط الكتلتان الخارجيتان فتبقى الكتلة بينهما مرتفعة كحافة بارزة.'],
+ m:fm({f:[{x:-1,k:.5},{x:1,k:-.5}],off:t=>{const s=1.1*t;return[[-.5*s,-s,0],[0,0,0],[.5*s,-s,0]]},arr:out,lab:[[1,0,2.4,['Horst','الحِرف']]]})},
+anticline:{g:2,n:['Anticline','طيّة محدبة'],st:['Compression','ضغط'],ex:['Zagros fold belt','نطاق طيّات زاغروس'],cue:['Arch: oldest rocks in the core','قوس: أقدم الصخور في القلب'],
+ d:['Layers are folded upward into an arch. The oldest layers are in the core of the fold.','تنثني الطبقات إلى الأعلى على شكل قوس. تكون أقدم الطبقات في قلب الطيّة.'],m:fold(1)},
+syncline:{g:2,n:['Syncline','طيّة مقعرة'],st:['Compression','ضغط'],ex:['Valley and Ridge (Appalachians)','الوادي والحيد (الأبلاش)'],cue:['Trough: youngest rocks in the core','حوض: أحدث الصخور في القلب'],
+ d:['Layers are folded downward into a trough. The youngest layers are in the core of the fold.','تنثني الطبقات إلى الأسفل على شكل حوض. تكون أحدث الطبقات في قلب الطيّة.'],m:fold(-1)}};
+const KEYS=Object.keys(T);
+const STG={
+divergent:[['Two plates sit side by side over rising hot mantle.','صفيحتان متجاورتان فوق وشاح حار صاعد.'],['Tension pulls them apart and the crust thins.','يسحب الشد الصفيحتين فتترقق القشرة.'],['Magma fills the gap and freezes into new crust.','يملأ الماغما الفراغ ويتجمد قشرة جديدة.']],
+convergent:[['An oceanic plate moves toward a continent.','صفيحة محيطية تتحرك نحو قارة.'],['It is denser, so it bends and sinks beneath the continent.','هي أكثف فتنحني وتغوص تحت القارة.'],['The slab melts, volcanoes erupt and the continent is squeezed upward.','تنصهر الصفيحة الغاطسة وتثور البراكين وتُضغط القارة إلى الأعلى.']],
+collision:[['Two continents approach each other.','قارتان تقتربان من بعضهما.'],['They collide. Neither can sink easily.','تتصادمان ولا تغوص أي منهما بسهولة.'],['The crust thickens: mountains rise above and a root grows below.','تسمك القشرة: ترتفع جبال فوقها وينمو جذر تحتها.']],
+transform:[['Two plates touch along a vertical break.','صفيحتان تتماسان عند كسر رأسي.'],['Shear stress makes them slide in opposite directions.','يجعلهما إجهاد القص تنزلقان باتجاهين متعاكسين.'],['The ground is offset. Stored stress is released as earthquakes.','تُزاح الأرض ويتحرر الإجهاد المخزّن على شكل زلازل.']],
+normal:[['Flat-lying layers cut by a tilted fracture.','طبقات أفقية يقطعها كسر مائل.'],['Tension begins: the hanging wall starts to slip down.','يبدأ الشد: ينزلق الجدار المعلّق للأسفل.'],['A scarp forms. Layers are offset and the crust is longer.','يتكوّن جرف صدعي وتُزاح الطبقات وتصبح القشرة أطول.']],
+reverse:[['Flat-lying layers cut by a steep fracture.','طبقات أفقية يقطعها كسر شديد الميل.'],['Compression begins: the hanging wall starts to climb.','يبدأ الضغط: يتسلق الجدار المعلّق.'],['The hanging wall rides up; the crust is shorter and thicker.','يصعد الجدار المعلّق وتصبح القشرة أقصر وأسمك.']],
+thrust:[['Flat layers cut by a gently dipping fracture.','طبقات أفقية يقطعها كسر قليل الميل.'],['Compression pushes the upper slice forward.','يدفع الضغط الكتلة العليا إلى الأمام.'],['A huge slice rides over older rock for a long distance.','تعتلي كتلة ضخمة صخوراً أقدم لمسافة طويلة.']],
+strike_l:[['A near-vertical fault with a straight yellow road across it.','صدع شبه رأسي يعبره طريق أصفر مستقيم.'],['Shear makes the two blocks slide sideways.','يجعل القص الكتلتين تنزلقان جانبياً.'],['The road is offset to the left as seen across the fault.','يُزاح الطريق إلى اليسار عند النظر عبر الصدع.']],
+strike_r:[['A near-vertical fault with a straight yellow road across it.','صدع شبه رأسي يعبره طريق أصفر مستقيم.'],['Shear makes the two blocks slide sideways.','يجعل القص الكتلتين تنزلقان جانبياً.'],['The road is offset to the right as seen across the fault.','يُزاح الطريق إلى اليمين عند النظر عبر الصدع.']],
+graben:[['Flat layers cut by two faults dipping toward each other.','طبقات أفقية يقطعها صدعان يميلان نحو بعضهما.'],['Tension stretches the crust and the middle block starts to sink.','يمدد الشد القشرة وتبدأ الكتلة الوسطى بالهبوط.'],['A rift valley forms between two raised edges.','يتكوّن وادٍ صدعي بين حافتين مرتفعتين.']],
+horst:[['Flat layers cut by two faults dipping away from each other.','طبقات أفقية يقطعها صدعان يميلان بعيداً عن بعضهما.'],['Tension drops the outer blocks.','يُنزل الشد الكتلتين الخارجيتين.'],['The middle block is left standing as a raised ridge.','تبقى الكتلة الوسطى قائمة كحافة مرتفعة.']],
+anticline:[['Flat layers, deposited horizontally.','طبقات أفقية رُسبت أفقياً.'],['Compression shortens the layers and they begin to buckle.','يقصّر الضغط الطبقات فتبدأ بالانبعاج.'],['The arch grows: limbs steepen and the hinge tightens.','يكبر القوس: تشتد ميول الأجنحة ويضيق المفصل.']],
+syncline:[['Flat layers, deposited horizontally.','طبقات أفقية رُسبت أفقياً.'],['Compression shortens the layers and they begin to buckle.','يقصّر الضغط الطبقات فتبدأ بالانبعاج.'],['The trough deepens: limbs steepen and the hinge tightens.','يعمق الحوض: تشتد ميول الأجنحة ويضيق المفصل.']]};
+const stg=(k,t)=>L===undefined?'':STG[k][t<.34?0:t<.67?1:2][L];
+const I={brand:['Structural Geology','الجيولوجيا التركيبية'],n1:['Learn','تعلّم'],n2:['3D models','النماذج'],n3:['Quiz','الاختبار'],
+eyebrow:['STRUCTURAL GEOLOGY · INTERACTIVE 3D','الجيولوجيا التركيبية · تفاعلي ثلاثي الأبعاد'],title:['The Moving Earth','الأرض المتحركة'],
+sub:['How tectonic plates bend, break and build mountains.','كيف تثني الصفائح التكتونية الصخور وتكسرها وتبني الجبال.'],
+purpose:['A short interactive course. Learn the basics, explore 12 live 3D models of plate boundaries, faults and folds, then test what you saw.','مقرر تفاعلي قصير. تعلّم الأساسيات، واستكشف 12 نموذجاً حياً ثلاثي الأبعاد لحدود الصفائح والصدوع والطيّات، ثم اختبر ما شاهدته.'],
+st1:['Learn','تعلّم'],st1d:['Stress and boundaries','الإجهاد وحدود الصفائح'],st2:['Explore','استكشف'],st2d:['Rotate and animate 12 models','دوّر وحرّك 12 نموذجاً'],st3:['Test','اختبر'],st3d:['Name the movement you see','سمِّ الحركة التي تراها'],
+cta:['Start learning','ابدأ التعلّم'],meta:['Project title · Your name','عنوان المشروع · اسمك'],drag:['Drag to rotate','اسحب للتدوير'],
+lk:['01 · LEARN','01 · تعلّم'],lh:['Rock under pressure','الصخور تحت الضغط'],
+lp:['Structural geology studies how rock bends and breaks under stress. The stress comes mostly from the slow movement of tectonic plates, and it comes in three kinds.','الجيولوجيا التركيبية تدرس كيف تنثني الصخور وتنكسر تحت الإجهاد. وأغلبه ناتج عن الحركة البطيئة للصفائح التكتونية، وهو ثلاثة أنواع.'],
+c_t:['Tension','الشد'],c_td:['Pulls rock apart. The crust stretches and thins.','يسحب الصخور بعيداً عن بعضها، فتتمدد القشرة وتترقق.'],
+c_c:['Compression','الضغط'],c_cd:['Pushes rock together. The crust shortens and thickens.','يدفع الصخور نحو بعضها، فتقصر القشرة وتسمك.'],
+c_s:['Shear','القص'],c_sd:['One side of the rock slides past the other.','ينزلق أحد جانبي الصخر بمحاذاة الجانب الآخر.'],
+b1:['Divergent','تباعدي'],x1:['Normal faults, grabens, rifts','صدوع عادية، أخاديد انهدامية، صدوع'],b2:['Convergent','تقاربي'],x2:['Reverse faults, thrusts, folds','صدوع عكسية ودفعية، طيّات'],b3:['Transform','تحويلي'],x3:['Strike-slip faults','صدوع انزلاقية'],
+ldef:['<b>Fault</b>: a fracture along which rock has moved. <b>Fold</b>: a bend in rock layers that did not break. On a tilted fault, the block above is the <b>hanging wall</b> and the block below is the <b>footwall</b>.','<b>الصدع</b>: كسر تحرك الصخر على جانبيه. <b>الطيّة</b>: انثناء في طبقات الصخر دون أن تنكسر. وفي الصدع المائل تسمى الكتلة العليا <b>الجدار المعلّق</b> والسفلى <b>الجدار السفلي</b>.'],
+mk:['02 · EXPLORE','02 · استكشف'],mh:['Twelve models, one idea','اثنا عشر نموذجاً، وفكرة واحدة'],
+mp:['Pick a model, then press Play or drag the slider. Drag the 3D view to rotate it. Gold arrows show the force. The yellow road shows how the ground is offset.','اختر نموذجاً ثم اضغط تشغيل أو حرّك الشريط. اسحب المجسم لتدويره. الأسهم الذهبية تبيّن القوة، والطريق الأصفر يبيّن إزاحة الأرض.'],
+qk:['03 · TEST','03 · اختبر'],qh:['What are you looking at?','ماذا ترى؟'],qp:['Watch the movement, then name it.','شاهد الحركة ثم سمِّها.'],
+rh:['References','المراجع'],rn:['Check the latest editions before citing them.','تأكد من أحدث الطبعات قبل كتابتها في مشروعك.'],foot:['The models are simplified for teaching. Real angles and sizes vary in nature.','النماذج مبسّطة للتعليم، والزوايا والأحجام الحقيقية تختلف في الطبيعة.']};
+Object.assign(I,{n4:['Plate motion','حركة الصفائح'],n5:['Fold anatomy','تشريح الطيّة'],
+purpose:['A short interactive course. Learn the basics, see what moves the plates, dissect a fold, explore 13 live 3D models, then test what you saw.','مقرر تفاعلي قصير. تعلّم الأساسيات، واعرف ما الذي يحرك الصفائح، وشرّح طيّة، واستكشف 13 نموذجاً حياً ثلاثي الأبعاد، ثم اختبر ما شاهدته.'],
+st2d:['Plates, folds and 13 live models','الصفائح والطيّات و13 نموذجاً حياً'],
+pk:['02 · PLATE MOTION','02 · حركة الصفائح'],ph:['What moves the plates?','ما الذي يحرك الصفائح؟'],
+pp:['Earth’s rigid outer shell is broken into plates that ride on the slowly flowing mantle. They move a few centimeters a year, about as fast as fingernails grow.','قشرة الأرض الصلبة مقسّمة إلى صفائح تطفو على وشاح يتدفق ببطء. تتحرك بضعة سنتيمترات في السنة، أي بسرعة نمو الأظافر تقريباً.'],
+pl_ridge:['Mid-ocean ridge','حيد وسط المحيط'],pl_vol:['Volcano','بركان'],pl_oc:['Oceanic plate','صفيحة محيطية'],pl_co:['Continental plate','صفيحة قارية'],pl_hot:['Hot rock rises','صخر حار يصعد'],pl_cool:['Cool rock sinks','صخر بارد يهبط'],pl_conv:['Mantle convection','حمل الوشاح'],pl_tr:['Trench','خندق'],
+fk:['03 · FOLD ANATOMY','03 · تشريح الطيّة'],fh:['Anatomy of a fold','تشريح الطيّة'],
+fp:['Drag the slider to watch flat layers buckle into a fold, then read the labels and the amber axial plane.','حرّك الشريط لترى الطبقات الأفقية تنبعج وتصير طيّة، ثم اقرأ الملصقات والمستوى المحوري الكهرماني.'],
+mk:['04 · EXPLORE','04 · استكشف'],mh:['Thirteen models, one idea','ثلاثة عشر نموذجاً، وفكرة واحدة'],qk:['05 · TEST','05 · اختبر']});
+const FC=[[['Mantle convection','حمل الوشاح'],['Hot rock rises and cooler rock sinks in slow loops, dragging the plates above.','يصعد الصخر الحار ويهبط البارد في دورات بطيئة، فيجرّ الصفائح التي فوقه.']],
+[['Ridge push','دفع الحيد'],['New crust at a ridge stands high and slides downhill, pushing plates apart.','القشرة الجديدة عند الحيد مرتفعة فتنزلق منحدرة وتدفع الصفائح بعيداً.']],
+[['Slab pull','سحب الصفيحة الغاطسة'],['A cold, dense slab sinks and pulls the rest of the plate behind it. This is usually the strongest force.','تغوص صفيحة باردة كثيفة وتسحب بقية الصفيحة خلفها. وهي عادةً أقوى هذه القوى.']]];
+const PR=[[['Divergent','تباعدي'],['Plates move apart','تتباعد الصفائح'],['Mid-Atlantic Ridge, East African Rift','حيد وسط الأطلسي، الأخدود الأفريقي']],
+[['Convergent: ocean and continent','تقاربي: محيط وقارة'],['The ocean plate sinks (subduction)','تغوص الصفيحة المحيطية (اندساس)'],['Andes','جبال الأنديز']],
+[['Convergent: ocean and ocean','تقاربي: محيط ومحيط'],['One plate sinks and builds an island arc','تغوص إحداهما وتبني قوساً جزرياً'],['Mariana Islands, Japan','جزر ماريانا، اليابان']],
+[['Convergent: continent and continent','تقاربي: قارة وقارة'],['Neither sinks; crust piles up into mountains','لا تغوص أي منهما؛ تتكدس القشرة جبالاً'],['Himalayas','جبال الهيمالايا']],
+[['Transform','تحويلي'],['Plates slide past each other','تنزلق الصفائح بمحاذاة بعضها'],['San Andreas Fault, Dead Sea Transform','صدع سان أندرياس، صدع البحر الميت']]];
+const FD=[[['Limb','الجناح'],['The sloping side of the fold, between two hinges.','الجانب المائل من الطيّة بين مفصلين.']],
+[['Hinge','المفصل'],['The line of sharpest bending: the crest of an anticline or the trough of a syncline.','خط أشد انحناء: قمة الطيّة المحدبة أو قاع الطيّة المقعرة.']],
+[['Axial plane','المستوى المحوري'],['The imaginary surface (the amber plane) that divides the fold into two limbs.','السطح التخيلي (المستوى الكهرماني) الذي يقسم الطيّة إلى جناحين.']],
+[['Core','القلب'],['The innermost layers: oldest in an anticline, youngest in a syncline.','أعمق الطبقات: الأقدم في الطيّة المحدبة، والأحدث في المقعرة.']],
+[['How folds form','كيف تتكوّن'],['Compression shortens layers. Where rock is hot or squeezed slowly, it bends instead of breaking.','يقصّر الضغط الطبقات. وحيث يكون الصخر حاراً أو يُضغط ببطء ينثني بدل أن ينكسر.']],
+[['Fault or fold?','صدع أم طيّة؟'],['Cold, brittle rock near the surface breaks into faults. Warmer, deeper rock folds.','الصخر البارد الهش قرب السطح ينكسر صدوعاً، أما الأعمق والأسخن فينثني طيّات.']]];
+function rb(){$('#forces').innerHTML=FC.map(c=>`<div class="card"><h3>${tr(c[0])}</h3><p>${tr(c[1])}</p></div>`).join('');
+ $('#prows').innerHTML=PR.map(r=>`<div class="row"><b>${tr(r[0])}</b><span>${tr(r[1])}</span><span>${tr(r[2])}</span></div>`).join('');
+ $('#fdefs').innerHTML=FD.map(d=>`<dt>${tr(d[0])}</dt><dd>${tr(d[1])}</dd>`).join('')}
+const S={play:['Play','تشغيل'],pause:['Pause','إيقاف'],stress:['Stress','الإجهاد'],ex:['Example','مثال'],cue:['Remember','للحفظ'],
+ q:['Question','السؤال'],of:['of','من'],what:['What type of movement is this?','ما نوع الحركة التي تراها؟'],right:['Correct.','إجابة صحيحة.'],wrong:['Not quite.','إجابة غير صحيحة.'],
+ it:['This is a','هذا:'],next:['Next question','السؤال التالي'],res:['See result','عرض النتيجة'],score:['Your score','نتيجتك'],again:['Try again','أعد الاختبار'],
+ g:['Excellent. You know the types well.','ممتاز، أتقنت الأنواع.'],m:['Good. Review the ones you missed in the 3D models.','جيد، راجع الأنواع التي أخطأت فيها في النماذج.'],b:['Review the 3D models, then try again.','راجع النماذج ثم أعد المحاولة.']};
+const tr=a=>a[L];
+/* ---- viewer ---- */
+function Viewer(box){this.box=box;this.t=0;this.auto=false;this.rx=.5;this.ry=-.55;this.on=true;this.els=[];
+ const cv=this.cv=document.createElement('canvas');box.prepend(cv);this.ctx=cv.getContext('2d');this.lb=document.createElement('div');box.appendChild(this.lb);
+ let d=null;const me=this;
+ cv.addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(!d)return;me.ry+=(e.clientX-d[0])*.01;me.rx=Math.max(.08,Math.min(1.3,me.rx+(e.clientY-d[1])*.008));d=[e.clientX,e.clientY]});
+ cv.addEventListener('pointerup',()=>d=null);cv.addEventListener('pointercancel',()=>d=null);
+ new ResizeObserver(()=>this.fit()).observe(box);
+ if('IntersectionObserver' in window)new IntersectionObserver(a=>this.on=a[0].isIntersecting).observe(box);this.fit()}
+Viewer.prototype.fit=function(){const w=this.box.clientWidth,h=this.box.clientHeight,r=Math.min(devicePixelRatio||1,2);this.cv.width=w*r;this.cv.height=h*r;this.dpr=r;this.ctx.setTransform(r,0,0,r,0,0)};
+Viewer.prototype.set=function(key){this.key=key;this.lb.innerHTML='';this.m=(T[key]||T2[key]).m(this.t);
+ this.els=this.nolab?[]:this.m.lab.map(()=>{const e=document.createElement('div');e.className='lbl';this.lb.appendChild(e);return e})};
+Viewer.prototype.setT=function(t){this.t=t;if(this.key)this.m=(T[this.key]||T2[this.key]).m(t)};
+Viewer.prototype.frame=function(time){
+ if(!this.on||!this.m)return;
+ if(this.tw){const w=this.tw;if(w.s==null)w.s=time;const p=Math.min(1,(time-w.s)/260),e=1-(1-p)*(1-p);this.setT(w.a+(w.b-w.a)*e);if(this.onT)this.onT(this.t);if(p>=1)this.tw=null}
+ if(this.spin)this.ry+=.004;
+ if(this.auto){const t=(1-Math.cos(time*(this.spd||.0013)))/2;this.setT(t);if(this.onT)this.onT(t)}
+ const ctx=this.ctx,W=this.box.clientWidth,H=this.box.clientHeight,D=12,m=this.m,Z=[0,0,0];
+ const k=Math.min(H/5.4,W/(2*m.w)),cr=Math.cos(this.ry),sr=Math.sin(this.ry),cx=Math.cos(this.rx),sx=Math.sin(this.rx);
+ const rN=n=>{const x=n[0]*cr+n[2]*sr,z=-n[0]*sr+n[2]*cr;return[x,n[1]*cx-z*sx,n[1]*sx+z*cx]},rP=p=>rN([p[0],p[1]-.5,p[2]]);
+ const pj=q=>{const s=k*D/(D-q[2]);return[W/2+q[0]*s,H*.54-q[1]*s]};
+ ctx.setTransform(this.dpr||1,0,0,this.dpr||1,0,0);ctx.clearRect(0,0,W,H);if(this.sh>time){const a=(this.sh-time)/110;ctx.translate((Math.random()-.5)*a,(Math.random()-.5)*a)}
+ const c0=pj(rP([0,-.05,0])),R=m.w*k*.95;ctx.save();ctx.translate(c0[0],c0[1]);ctx.scale(1,Math.max(.12,sx*.55));
+ const gr=ctx.createRadialGradient(0,0,0,0,0,R);gr.addColorStop(0,'rgba(0,0,0,.6)');gr.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(0,0,R,0,7);ctx.fill();ctx.restore();
+ const list=[];
+ for(const f of m.F){const o=m.off?m.off[f.g||0]:Z,q=f.p.map(p=>rP([p[0]+o[0],p[1]+o[1],p[2]+o[2]])),n=rN(f.n);let ax=0,ay=0,az=0;
+  for(const a of q){ax+=a[0];ay+=a[1];az+=a[2]}const l=q.length;ax/=l;ay/=l;az/=l;
+  if(n[0]*-ax+n[1]*-ay+n[2]*(D-az)<=0)continue;list.push([az+(f.b||0),q,f,Math.max(0,f.n[0]*LD[0]+f.n[1]*LD[1]+f.n[2]*LD[2])])}
+ list.sort((a,b)=>a[0]-b[0]);ctx.lineJoin='round';
+ for(const[az,q,f,d]of list){const c=f.c,e=Math.min,fg=Math.max(0,Math.min(.3,(1-az)*.05)),r0=e(255,c[0]*(.4+.75*d)*(.9+.2*d)),g0=e(255,c[1]*(.4+.75*d)),b0=e(255,c[2]*(.42+.72*d)*(1.12-.22*d)),col=`rgb(${r0+(24-r0)*fg|0},${g0+(40-g0)*fg|0},${b0+(52-b0)*fg|0})`;
+  ctx.beginPath();q.forEach((p,i)=>{const s=pj(p);i?ctx.lineTo(s[0],s[1]):ctx.moveTo(s[0],s[1])});ctx.closePath();
+  ctx.globalAlpha=f.a||1;ctx.fillStyle=col;ctx.fill();ctx.lineWidth=f.ns?.8:1;ctx.strokeStyle=f.st||(f.ns?col:'rgba(0,0,0,.4)');ctx.stroke();ctx.globalAlpha=1}
+ ctx.strokeStyle=ctx.fillStyle='#f0b04a';ctx.lineWidth=3.5;ctx.lineCap='round';
+ if(!this.nolab)for(const a of m.arr||[]){const p0=pj(rP(a.a)),p1=pj(rP([a.a[0]+a.d[0],a.a[1]+a.d[1],a.a[2]+a.d[2]])),an=Math.atan2(p1[1]-p0[1],p1[0]-p0[0]);
+  ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.lineTo(p1[0],p1[1]);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(p1[0]+Math.cos(an)*9,p1[1]+Math.sin(an)*9);ctx.lineTo(p1[0]+Math.cos(an+2.5)*10,p1[1]+Math.sin(an+2.5)*10);ctx.lineTo(p1[0]+Math.cos(an-2.5)*10,p1[1]+Math.sin(an-2.5)*10);ctx.fill()}
+ this.els.forEach((e,i)=>{const l=m.lab[i],s=pj(rP([l[0],l[1],l[2]]));e.style.left=s[0]+'px';e.style.top=s[1]+'px';if(e._l!==L){e.textContent=l[3][L];e._l=L}})};
+Viewer.prototype.quake=function(){this.auto=false;this.tw={a:this.t,b:this.t>.8?0:this.t+.22};this.sh=performance.now()+800};
+const views=[];(function loop(t){views.forEach(v=>v.frame(t));if(typeof window.rheo==='function')window.rheo(t);requestAnimationFrame(loop)})(0);
+/* ---- hero ---- */
+const hv=new Viewer($('#hv'));hv.spin=1;hv.auto=1;hv.spd=.0006;hv.nolab=1;hv.rx=.42;hv.set('graben');views.push(hv);
+/* ---- explorer ---- */
+const v1=new Viewer($('#v1'));views.push(v1);
+const sl=$('#sl'),play=$('#play'),tabs=$('#tabs'),info=$('#info');let cur='divergent';
+const capE=()=>{const c=stg(cur,v1.t);if($('#cap').textContent!==c)$('#cap').textContent=c};v1.onT=t=>{sl.value=Math.round(t*100);capE()};
+function drawTabs(){tabs.innerHTML='';GR.forEach((g,gi)=>{const h=document.createElement('div');h.className='grp';h.textContent=tr(g);tabs.appendChild(h);
+ const row=document.createElement('div');row.className='chips';
+ KEYS.filter(k=>T[k].g===gi).forEach(k=>{const b=document.createElement('button');b.textContent=tr(T[k].n);b.className=k===cur?'on':'';b.onclick=()=>{show(k);$('#v1').scrollIntoView({behavior:'smooth',block:'center'})};row.appendChild(b)});tabs.appendChild(row)})}
+function drawInfo(){const c=T[cur];info.innerHTML=`<h3>${tr(c.n)}</h3><p>${tr(c.d)}</p><dl><dt>${tr(S.stress)}</dt><dd>${tr(c.st)}</dd><dt>${tr(S.ex)}</dt><dd>${tr(c.ex)}</dd><dt>${tr(S.cue)}</dt><dd>${tr(c.cue)}</dd></dl>`;play.textContent=tr(v1.auto?S.pause:S.play);capE()}
+function show(k){cur=k;v1.auto=false;v1.t=0;sl.value=0;v1.set(k);drawTabs();drawInfo()}
+sl.oninput=()=>{v1.auto=false;v1.setT(sl.value/100);drawInfo()};play.onclick=()=>{v1.auto=!v1.auto;drawInfo()};
+/* ---- quiz ---- */
+const qv=new Viewer($('#v2'));qv.auto=true;views.push(qv);let Q;
+function qStart(){Q={order:shuf(KEYS).slice(0,8),qi:0,score:0,pick:null,done:false,res:[]};qNew()}
+function qNew(){const key=Q.order[Q.qi];Q.opts=shuf([key,...shuf(KEYS.filter(k=>k!==key)).slice(0,3)]);Q.pick=null;qv.set(key);qRender()}
+function qRender(){const main=$('#qmain'),end=$('#qend');main.hidden=Q.done;end.hidden=!Q.done;
+ if(Q.done){const n=Q.order.length,msg=Q.score>=n-1?S.g:Q.score>=n/2?S.m:S.b;
+  end.innerHTML=`<h3>${tr(S.score)}: ${Q.score} / ${n}</h3><p>${tr(msg)}</p><button class="pri" id="rs">${tr(S.again)}</button>`;$('#rs').onclick=qStart;return}
+ const key=Q.order[Q.qi],last=Q.qi===Q.order.length-1;
+ $('#dots').innerHTML=Q.order.map((_,i)=>`<i class="${i<Q.qi?(Q.res[i]?'c':'d'):i===Q.qi?'d':''}"></i>`).join('');
+ $('#qn').textContent=`${tr(S.q)} ${Q.qi+1} ${tr(S.of)} ${Q.order.length}: ${tr(S.what)}`;
+ const op=$('#op');op.innerHTML='';
+ Q.opts.forEach(k=>{const b=document.createElement('button');b.textContent=tr(T[k].n);
+  if(Q.pick){b.disabled=true;if(k===key)b.className='ok';else if(k===Q.pick)b.className='bad'}else b.onclick=()=>{Q.pick=k;Q.res[Q.qi]=k===key;if(k===key)Q.score++;qRender()};op.appendChild(b)});
+ const fb=$('#fb');
+ if(Q.pick){const ok=Q.pick===key;fb.innerHTML=`<p><b class="${ok?'ok':'bad'}">${tr(ok?S.right:S.wrong)}</b> ${tr(S.it)} ${tr(T[key].n)}. ${tr(T[key].d)}</p><button class="pri" id="nx">${tr(last?S.res:S.next)}</button>`;
+  $('#nx').onclick=()=>{if(last){Q.done=true;qRender()}else{Q.qi++;qNew()}}}else fb.innerHTML=''}
+/* ---- extra text ---- */
+Object.assign(I,{crs:['Course project · Advanced Structural Geology','مشروع مادة الجيولوجيا البنائية المتقدمة'],by:['Prepared by Mashhour Al-Salmi','إعداد: مشهور السلمي'],
+purpose:['A short interactive course. Learn the basics, see what moves the plates, dissect a fold, test how rock breaks or flows, measure strike and dip, explore 13 live 3D models, then test what you saw.','مقرر تفاعلي قصير. تعلّم الأساسيات، واعرف ما الذي يحرك الصفائح، وشرّح طيّة، واكتشف متى ينكسر الصخر ومتى يتدفق، وقِس الاتجاه والميل، واستكشف 13 نموذجاً حياً ثلاثي الأبعاد، ثم اختبر ما شاهدته.'],
+depth:['Depth','العمق'],stk:['Strike','الاتجاه (Strike)'],dip:['Dip','الميل (Dip)'],ddir:['Dip direction','اتجاه الميل'],
+rk:['04 · ROCK BEHAVIOUR','04 · سلوك الصخور'],rh2:['Break or bend?','ينكسر أم ينثني؟'],
+rp:['Whether rock fractures into a fault or flows into a fold depends on temperature, pressure and how fast it is squeezed. Slide the depth control down into the crust and watch the stress–strain curve change. Values are approximate, for quartz-rich crust.','هل ينكسر الصخر صدعاً أم يتدفق طيّة؟ يعتمد ذلك على الحرارة والضغط وسرعة التشوه. حرّك شريط العمق نحو الأسفل داخل القشرة وراقب منحنى الإجهاد والانفعال وهو يتغير. القيم تقريبية لقشرة غنية بالكوارتز.'],
+sdk:['05 · MEASURE','05 · القياس'],sdh:['Strike and dip','الاتجاه والميل'],
+sdp:['Geologists describe every tilted layer or fault plane with two measurements. Strike is the compass direction of the line where the plane meets a horizontal surface. Dip is the steepest angle the plane tilts down from horizontal, at 90 degrees to the strike. Right-hand rule: face along the strike direction and the plane dips to your right. Move the sliders to tilt the plane.','يصف الجيولوجيون كل طبقة أو مستوى صدع مائل بقياسين. الاتجاه (Strike) هو اتجاه البوصلة للخط الذي يتقاطع فيه المستوى مع سطح أفقي. والميل (Dip) هو أكبر زاوية ينحدر بها المستوى عن الأفق، وتكون عمودية على الاتجاه. قاعدة اليد اليمنى: واجه اتجاه الـStrike فيميل المستوى إلى يمينك. حرّك الشريطين لإمالة المستوى.'],
+mk:['06 · EXPLORE','06 · استكشف'],qk:['07 · TEST','07 · اختبر'],
+shk:['08 · SUMMARY','08 · الخلاصة'],shh:['Cheat sheet','ورقة المراجعة'],shp:['Tap any row to jump to its 3D model.','اضغط أي صف لتنتقل إلى نموذجه ثلاثي الأبعاد.'],
+foot:['Course project for Advanced Structural Geology · Mashhour Al-Salmi. The models are simplified for teaching; real angles and sizes vary in nature.','مشروع لمادة الجيولوجيا البنائية المتقدمة · مشهور السلمي. النماذج مبسّطة للتعليم، والزوايا والأحجام الحقيقية تختلف في الطبيعة.']});
+Object.assign(S,{eq:['Trigger earthquake','أحدث زلزالاً'],sn:['Strain (deformation)','الانفعال (التشوه)'],ss:['Stress (force)','الإجهاد (القوة)'],snap:['SNAP!','انكسار!'],
+rb:['Brittle: the rock snaps and loses its strength. Result: faults and earthquakes.','هش: ينكسر الصخر ويفقد مقاومته. النتيجة: صدوع وزلازل.'],
+rm:['Transition zone: the rock both breaks and flows. Faults turn into shear zones.','نطاق انتقالي: يتكسر الصخر ويتدفق معاً. وتتحول الصدوع إلى نطاقات قص.'],
+rd:['Ductile: the rock flows without breaking. Result: folds and shear zones.','مطاوع: يتدفق الصخر دون أن ينكسر. النتيجة: طيّات ونطاقات قص.']});
+$('#eq').onclick=()=>{v1.quake();drawInfo()};
+/* ---- rock behaviour ---- */
+const rc=$('#rc'),rx=rc.getContext('2d'),rsl=$('#rsl');let rOn=false;
+if('IntersectionObserver' in window)new IntersectionObserver(a=>rOn=a[0].isIntersecting).observe(rc);
+const sstep=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+function rheoDraw(time){
+ const W=rc.clientWidth,H=rc.clientHeight,r=Math.min(devicePixelRatio||1,2);if(!W)return;
+ if(rc.width!==Math.round(W*r)){rc.width=Math.round(W*r);rc.height=Math.round(H*r)}
+ rx.setTransform(r,0,0,r,0,0);rx.clearRect(0,0,W,H);
+ const u=rsl.value/100,km=Math.round(u*30),tc=Math.round(25+25*km),D=sstep(.3,.65,u),pad=46,gw=W-pad-18,gh=H-pad-26,X=e=>pad+e*gw,Y=s=>H-pad-s*gh,ey=.25,sp=1-.55*D;
+ const sig=e=>e<ey?sp*e/ey:sp*(D*(1+.12*(e-ey))+(1-D)*(.15+.85*(1-sstep(0,.1,e-ey))));
+ rx.lineWidth=1;rx.strokeStyle='#33444e';rx.beginPath();rx.moveTo(pad,10);rx.lineTo(pad,H-pad);rx.lineTo(W-10,H-pad);rx.stroke();
+ rx.fillStyle='#8fa1ac';rx.font='13px system-ui,Arial';rx.textAlign='center';rx.fillText(tr(S.sn),pad+gw/2,H-14);
+ rx.save();rx.translate(14,H/2-10);rx.rotate(-Math.PI/2);rx.fillText(tr(S.ss),0,0);rx.restore();
+ rx.beginPath();for(let e=0;e<=1.001;e+=.01){const x=X(e),y=Y(sig(e));e?rx.lineTo(x,y):rx.moveTo(x,y)}rx.strokeStyle='#f0b04a';rx.lineWidth=3;rx.stroke();
+ const em=Math.min(1,(time%2800)/2200);rx.fillStyle='#4fb3bb';rx.beginPath();rx.arc(X(em),Y(sig(em)),6,0,7);rx.fill();
+ if(D<.5&&em>ey&&em<ey+.25){rx.fillStyle='#f0877e';rx.textAlign='left';rx.font='bold 16px system-ui,Arial';rx.fillText(tr(S.snap),X(ey)+12,Y(sp)-6)}
+ const c=`${tr(I.depth)}: ${km} km · ~${tc}°C. ${tr(D<.25?S.rb:D>.75?S.rd:S.rm)}`;if($('#rcap').textContent!==c)$('#rcap').textContent=c}
+window.rheo=t=>{if(rOn)rheoDraw(t)};
+/* ---- strike and dip ---- */
+const v4=new Viewer($('#v4'));views.push(v4);v4.rx=.75;v4.ry=-.4;v4.set('sd');
+const ssl=$('#ssl'),dsl=$('#dsl');
+function sdOut(){const st=SD.st,dp=SD.dp,dd=(st+90)%360,c=['N','NE','E','SE','S','SW','W','NW'][Math.round(dd/45)%8],p3=n=>String(n).padStart(3,'0'),
+ q=st<90?`N${st}°E`:st<180?`S${180-st}°E`:st<270?`S${st-180}°W`:`N${360-st}°W`;
+ $('#sdout').innerHTML=`<b>${tr(I.stk)}</b> ${p3(st)}° (${q}) · <b>${tr(I.dip)}</b> ${dp}° · <b>${tr(I.ddir)}</b> ${p3(dd)}° (${c}) · <b>${p3(st)}/${dp} ${c}</b>`}
+function sdUpd(){SD.st=+ssl.value;SD.dp=+dsl.value;v4.setT(0);sdOut()}
+ssl.oninput=dsl.oninput=sdUpd;
+/* ---- cheat sheet and progress ---- */
+function sheet(){const el=$('#sheetrows');el.innerHTML=KEYS.map(k=>`<div class="row" data-k="${k}" tabindex="0" role="button"><b>${tr(T[k].n)}</b><span>${tr(T[k].st)}</span><span>${tr(T[k].cue)}</span></div>`).join('');
+ el.querySelectorAll('.row').forEach(r=>{r.onclick=()=>{show(r.dataset.k);$('#v1').scrollIntoView({behavior:'smooth',block:'center'})};r.onkeydown=e=>{if(e.key==='Enter')r.onclick()}})}
+addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+Object.assign(I,{nr4:['Rock behaviour','سلوك الصخور'],nr5:['Strike & dip','الاتجاه والميل'],keyl:['KEY IDEA','الفكرة الأساسية'],factl:['DID YOU KNOW?','هل تعلم؟'],
+foot2:['Course project for Advanced Structural Geology (الجيولوجيا البنائية المتقدمة). The models are simplified for teaching; real angles and sizes vary in nature.','مشروع لمادة الجيولوجيا البنائية المتقدمة (Advanced Structural Geology). النماذج مبسّطة للتعليم، والزوايا والأحجام الحقيقية تختلف في الطبيعة.']});
+const CAL={
+learn:[['Rock deforms in two ways: it breaks (faults) or it bends (folds). Which one happens depends on stress, temperature and time.','يتشوه الصخر بطريقتين: ينكسر (صدوع) أو ينثني (طيّات). والذي يحدث يعتمد على الإجهاد والحرارة والزمن.'],['The word tectonic comes from the Greek tekton, meaning builder.','كلمة تكتوني مشتقة من الكلمة اليونانية tekton ومعناها الباني.']],
+plates:[['Plates move because of heat: hot mantle rises, cold slabs sink, and the plates ride along.','تتحرك الصفائح بسبب الحرارة: يصعد الوشاح الحار وتغوص الصفائح الباردة وتنقل معها الصفائح.'],['Plates drift about as fast as fingernails grow. In 50 million years that is enough to build the Himalayas.','تتحرك الصفائح بسرعة نمو الأظافر تقريباً، وهذا يكفي خلال 50 مليون سنة لبناء الهيمالايا.']],
+folds:[['A fold is a bend, not a break. Find the hinge, the limbs and the axial plane and you can describe any fold.','الطيّة انحناء وليست كسراً. حدّد المفصل والجناحين والمستوى المحوري وستستطيع وصف أي طيّة.'],['Folds can be smaller than a coin or larger than a mountain range.','قد تكون الطيّات أصغر من عملة معدنية أو أكبر من سلسلة جبال.']],
+rheo:[['Cold, brittle rock breaks and makes earthquakes. Hot, deep rock flows and makes folds.','الصخر البارد الهش ينكسر ويسبب الزلازل. والصخر الحار العميق يتدفق ويكوّن الطيّات.'],['Most continental earthquakes start in the upper 15 to 20 km, where rock is cold enough to be brittle.','تبدأ أغلب الزلازل القارية في أول 15 إلى 20 كم، حيث الصخر بارد بما يكفي ليكون هشاً.']],
+measure:[['Strike is the direction of the level line on a tilted layer. Dip is how steeply it tilts, at 90 degrees to the strike.','الاتجاه هو اتجاه الخط الأفقي على طبقة مائلة. والميل هو مقدار انحدارها وهو عمودي على الاتجاه.'],['Geologists measure strike and dip in the field with a compass-clinometer, often called a Brunton compass.','يقيس الجيولوجيون الاتجاه والميل في الحقل ببوصلة مزوّدة بمقياس ميل، وتُسمى غالباً بوصلة برونتون.']],
+models:[['Match each model to its stress: tension makes normal faults, compression makes reverse faults and folds, shear makes strike-slip faults.','اربط كل نموذج بإجهاده: الشد يصنع صدوعاً عادية، والضغط يصنع صدوعاً عكسية وطيّات، والقص يصنع صدوعاً انزلاقية.'],['The name hanging wall comes from miners, who hung their lanterns on the rock above the ore vein.','اسم الجدار المعلّق جاء من عمال المناجم، إذ كانوا يعلّقون فوانيسهم على الصخر الذي فوق عرق الخام.']],
+quiz:[['Ask yourself which way the hanging wall moves. Up means compression, down means tension, sideways means shear.','اسأل نفسك: إلى أين يتحرك الجدار المعلّق؟ للأعلى يعني ضغطاً، وللأسفل شداً، وجانبياً قصاً.'],null]};
+function cal(){for(const id in CAL){let el=document.querySelector('#'+id+' .cal');if(!el){document.getElementById(id).insertAdjacentHTML('beforeend','<div class="cal"></div>');el=document.querySelector('#'+id+' .cal')}
+ const[k,f]=CAL[id];el.innerHTML=`<div class="key"><b>${tr(I.keyl)}</b>${tr(k)}</div>`+(f?`<div class="fact"><b>${tr(I.factl)}</b>${tr(f)}</div>`:'')}}
+addEventListener('scroll',()=>document.documentElement.style.setProperty('--sy',scrollY),{passive:true});
+/* ---- fold anatomy ---- */
+const v3=new Viewer($('#v3'));views.push(v3);let fk='anticline';const fsl=$('#fsl'),fplay=$('#fplay');
+const fcap=()=>{const c=stg(fk,v3.t);if($('#fcap').textContent!==c)$('#fcap').textContent=c};
+v3.onT=t=>{fsl.value=Math.round(t*100);fcap()};
+function fdraw(){$('#fa').textContent=tr(T.anticline.n);$('#fs').textContent=tr(T.syncline.n);$('#fa').className=fk=='anticline'?'on':'';$('#fs').className=fk=='syncline'?'on':'';fplay.textContent=tr(v3.auto?S.pause:S.play);fcap()}
+function fshow(k){fk=k;v3.auto=false;v3.set(k);fdraw()}
+$('#fa').onclick=()=>fshow('anticline');$('#fs').onclick=()=>fshow('syncline');
+fsl.oninput=()=>{v3.auto=false;v3.setT(fsl.value/100);fdraw()};fplay.onclick=()=>{v3.auto=!v3.auto;fdraw()};
+/* ---- language ---- */
+function setLang(l){L=l;const h=document.documentElement;h.lang=l?'ar':'en';h.dir=l?'rtl':'ltr';$('#lang').textContent=l?'English':'العربية';
+ document.title=l?'الأرض المتحركة: الجيولوجيا التركيبية بالـ3D':'The Moving Earth: Structural Geology in 3D';
+ document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=I[e.dataset.t][l]);drawTabs();drawInfo();qRender();rb();fdraw();sheet();sdOut();cal();$('#eq').textContent=tr(S.eq)}
+$('#lang').onclick=()=>setLang(L?0:1);
+v3.t=.7;v3.ry=-.4;fsl.value=70;fshow('anticline');show('divergent');qStart();setLang(0);
+if('IntersectionObserver' in window){const io=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(e=>io.observe(e))}else document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+</script>
+</body>
+</html>
